@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:runout/domain/models/match.dart';
+import 'package:rocquet/domain/models/match.dart';
 
 /// Encodes and decodes versioned match snapshots.
 abstract final class MatchCodec {

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/features/about/about_page.dart';
-import 'package:runout/shared/widgets/app_logo.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/features/about/about_page.dart';
+import 'package:rocquet/shared/widgets/app_logo.dart';
 
 Widget _host() {
   return const MaterialApp(home: AboutPage());

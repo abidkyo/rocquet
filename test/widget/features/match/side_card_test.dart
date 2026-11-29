@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/features/match/widgets/side_card.dart';
+import 'package:rocquet/features/match/widgets/side_card.dart';
 
 // ---------------------------------------------------------------------------
 

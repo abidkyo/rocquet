@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/domain/enums/foul.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match/match_notifier.dart';
-import 'package:runout/features/match/sp_scoring.dart';
-import 'package:runout/features/match/widgets/sp_buttons.dart';
-import 'package:runout/features/match/widgets/sp_scoring_dialog.dart';
-import 'package:runout/shared/widgets/confirm_dialog.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/domain/enums/foul.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match/match_notifier.dart';
+import 'package:rocquet/features/match/sp_scoring.dart';
+import 'package:rocquet/features/match/widgets/sp_buttons.dart';
+import 'package:rocquet/features/match/widgets/sp_scoring_dialog.dart';
+import 'package:rocquet/shared/widgets/confirm_dialog.dart';
 
 import '../../../unit/helpers/factories.dart';
 

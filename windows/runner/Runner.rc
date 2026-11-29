@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "abidkyo" "\0"
-            VALUE "FileDescription", "Runout" "\0"
+            VALUE "FileDescription", "Rocquet" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "runout" "\0"
+            VALUE "InternalName", "rocquet" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 abidkyo. All rights reserved." "\0"
-            VALUE "OriginalFilename", "runout.exe" "\0"
-            VALUE "ProductName", "Runout" "\0"
+            VALUE "OriginalFilename", "rocquet.exe" "\0"
+            VALUE "ProductName", "Rocquet" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

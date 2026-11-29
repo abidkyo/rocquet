@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/data/local/match_codec.dart';
-import 'package:runout/domain/models/match.dart';
+import 'package:rocquet/data/local/match_codec.dart';
+import 'package:rocquet/domain/models/match.dart';
 
 import '../../helpers/factories.dart';
 

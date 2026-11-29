@@ -1,9 +1,9 @@
 import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
-import 'package:runout/data/local/app_database.dart';
-import 'package:runout/data/local/match_codec.dart';
-import 'package:runout/domain/models/match.dart';
+import 'package:rocquet/data/local/app_database.dart';
+import 'package:rocquet/data/local/match_codec.dart';
+import 'package:rocquet/domain/models/match.dart';
 
 /// Provides access to known matches.
 class MatchRepository {

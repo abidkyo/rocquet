@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/core/constants/match_limits.dart';
-import 'package:runout/domain/enums/break_format.dart';
-import 'package:runout/domain/enums/game_type.dart';
-import 'package:runout/domain/enums/match_mode.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match_setup/match_setup_notifier.dart';
+import 'package:rocquet/core/constants/match_limits.dart';
+import 'package:rocquet/domain/enums/break_format.dart';
+import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match_setup/match_setup_notifier.dart';
 
 import '../../helpers/factories.dart';
 

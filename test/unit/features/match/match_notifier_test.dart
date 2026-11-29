@@ -1,10 +1,10 @@
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/core/constants/match_defaults.dart';
-import 'package:runout/domain/enums/break_format.dart';
-import 'package:runout/domain/enums/foul.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match/match_notifier.dart';
+import 'package:rocquet/core/constants/match_defaults.dart';
+import 'package:rocquet/domain/enums/break_format.dart';
+import 'package:rocquet/domain/enums/foul.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match/match_notifier.dart';
 
 import '../../helpers/factories.dart';
 

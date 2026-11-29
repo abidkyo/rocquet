@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/shared/widgets/app_logo.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/shared/widgets/app_logo.dart';
 
 const String _privacyPolicy =
-    'Runout stores matches, players, and settings only on this device. '
+    'Rocquet stores matches, players, and settings only on this device. '
     'There is no account, analytics, tracking, or backend, and your data is '
     'not sent anywhere. Clearing site data or uninstalling the app removes '
     'your data. There is no sync or backup yet.';
@@ -125,7 +125,7 @@ class _InfoCard extends StatelessWidget {
           ListTile(
             leading: const Icon(Icons.description_outlined),
             title: const Text('Licenses'),
-            subtitle: const Text('Open-source licenses used by Runout'),
+            subtitle: const Text('Open-source licenses used by Rocquet'),
             trailing: const Icon(Icons.chevron_right_rounded),
             onTap: onLicenses,
           ),

@@ -2,20 +2,20 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/app_color.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/core/settings/app_settings.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/domain/enums/break_format.dart';
-import 'package:runout/domain/enums/game_type.dart';
-import 'package:runout/domain/enums/match_mode.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/domain/models/match_config.dart';
-import 'package:runout/domain/models/match_side.dart';
-import 'package:runout/domain/models/player.dart';
-import 'package:runout/features/settings/settings_notifier.dart';
-import 'package:runout/shared/widgets/choice_button.dart';
-import 'package:runout/shared/widgets/match_card.dart';
+import 'package:rocquet/core/constants/app_color.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/settings/app_settings.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/domain/enums/break_format.dart';
+import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/domain/models/match_config.dart';
+import 'package:rocquet/domain/models/match_side.dart';
+import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/features/settings/settings_notifier.dart';
+import 'package:rocquet/shared/widgets/choice_button.dart';
+import 'package:rocquet/shared/widgets/match_card.dart';
 
 final Match _previewMatch = Match(
   id: 'settings-preview',
@@ -139,7 +139,7 @@ class _PageHeader extends StatelessWidget {
           ),
         ),
         Text(
-          'Make Runout look the way you like.',
+          'Make Rocquet look the way you like.',
           style: context.textTheme.bodyLarge?.copyWith(
             color: context.colors.onSurfaceVariant,
           ),

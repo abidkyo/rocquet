@@ -1,4 +1,4 @@
-name: Runout CI/CD
+name: Rocquet CI/CD
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: runout-${{ github.ref }}
+  group: rocquet-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,7 +50,7 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v6
         with:
-          name: runout-web
+          name: rocquet-web
           path: build/web
           retention-days: 1
 
@@ -64,7 +64,7 @@ jobs:
       - name: Download web build
         uses: actions/download-artifact@v7
         with:
-          name: runout-web
+          name: rocquet-web
           path: build/web
 
       - name: Deploy to Vercel

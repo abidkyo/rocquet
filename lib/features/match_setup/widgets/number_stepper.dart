@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/theme/theme_extension.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
 
 /// A numeric stepper with ±1 and ±10 controls and long-press repeat.
 class NumberStepper extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/theme/theme_extension.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
 
 /// Straight-pool controls: End inning, balls count, New rack.
 class SPButtons extends StatelessWidget {

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/features/match/match_timer_notifier.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/features/match/match_timer_notifier.dart';
 
 /// Displays the elapsed time of the current match.
 class MatchTimer extends StatelessWidget {

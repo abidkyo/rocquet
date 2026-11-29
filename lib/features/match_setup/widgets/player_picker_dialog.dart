@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/domain/models/player.dart';
-import 'package:runout/shared/widgets/empty_state.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/shared/widgets/empty_state.dart';
 
 /// Dialog for picking an existing player or creating one from the search.
 ///

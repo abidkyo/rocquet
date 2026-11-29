@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/theme/app_color_scheme.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/domain/enums/foul.dart';
-import 'package:runout/features/match/widgets/ball_button.dart';
-import 'package:runout/shared/widgets/choice_button.dart';
+import 'package:rocquet/core/theme/app_color_scheme.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/domain/enums/foul.dart';
+import 'package:rocquet/features/match/widgets/ball_button.dart';
+import 'package:rocquet/shared/widgets/choice_button.dart';
 
 /// Result of [SPScoringDialog].
 typedef SPScoreResult = ({int remaining, bool keepsTurn, Foul foul});

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/domain/models/match_side.dart';
-import 'package:runout/domain/models/player.dart';
-import 'package:runout/features/match/widgets/player_name_display.dart';
+import 'package:rocquet/domain/models/match_side.dart';
+import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/features/match/widgets/player_name_display.dart';
 
 void main() {
   group('PlayerNameDisplay', () {

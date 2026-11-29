@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/match_defaults.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match/match_notifier.dart';
-import 'package:runout/features/match/widgets/sp_scoring_dialog.dart';
-import 'package:runout/shared/widgets/app_snack_bar.dart';
-import 'package:runout/shared/widgets/confirm_dialog.dart';
+import 'package:rocquet/core/constants/match_defaults.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match/match_notifier.dart';
+import 'package:rocquet/features/match/widgets/sp_scoring_dialog.dart';
+import 'package:rocquet/shared/widgets/app_snack_bar.dart';
+import 'package:rocquet/shared/widgets/confirm_dialog.dart';
 
 /// Straight-pool scoring actions shared by the controls and side cards.
 class SPScoring {

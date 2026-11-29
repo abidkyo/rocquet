@@ -1,10 +1,10 @@
 launcher_icons:
-  image_path: "assets/icons/runout-icon.png"
+  image_path: "assets/icons/rocquet-icon.png"
 
   web:
     generate: true
-    image_path_maskable: "assets/icons/runout-maskable.png"
-    image_path_favicon_svg: "assets/icons/runout-favicon.svg"
+    image_path_maskable: "assets/icons/rocquet-maskable.png"
+    image_path_favicon_svg: "assets/icons/rocquet-favicon.svg"
 
   linux:
     generate: true
@@ -15,7 +15,7 @@ launcher_icons:
   android:
     generate: true
     adaptive_icon_background: "#1F5F8B"
-    adaptive_icon_foreground: "assets/icons/runout-foreground.png"
+    adaptive_icon_foreground: "assets/icons/rocquet-foreground.png"
 
   ios:
     generate: false

@@ -1,7 +1,7 @@
-import 'package:runout/data/repositories/match_repository.dart';
-import 'package:runout/data/repositories/player_repository.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/domain/models/player.dart';
+import 'package:rocquet/data/repositories/match_repository.dart';
+import 'package:rocquet/data/repositories/player_repository.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/domain/models/player.dart';
 
 /// In-memory [MatchRepository] for widget and persistence tests.
 class FakeMatchRepository implements MatchRepository {

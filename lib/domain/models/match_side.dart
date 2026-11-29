@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:runout/domain/models/player.dart';
+import 'package:rocquet/domain/models/player.dart';
 
 part 'match_side.freezed.dart';
 part 'match_side.g.dart';

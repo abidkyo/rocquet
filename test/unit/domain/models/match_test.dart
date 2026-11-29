@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/core/constants/match_defaults.dart';
-import 'package:runout/domain/enums/break_format.dart';
-import 'package:runout/domain/enums/game_type.dart';
-import 'package:runout/domain/enums/match_mode.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/domain/models/match_config.dart';
-import 'package:runout/domain/models/match_side.dart';
-import 'package:runout/domain/models/player.dart';
+import 'package:rocquet/core/constants/match_defaults.dart';
+import 'package:rocquet/domain/enums/break_format.dart';
+import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/domain/models/match_config.dart';
+import 'package:rocquet/domain/models/match_side.dart';
+import 'package:rocquet/domain/models/player.dart';
 
 // ---------------------------------------------------------------------------
 

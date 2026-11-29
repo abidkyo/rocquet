@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match/match_notifier.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match/match_notifier.dart';
 
 /// Tracks the actual play time of a [MatchNotifier]'s match.
 ///

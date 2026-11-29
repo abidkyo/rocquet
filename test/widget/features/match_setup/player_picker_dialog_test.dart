@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/domain/models/player.dart';
-import 'package:runout/features/match_setup/widgets/player_picker_dialog.dart';
+import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/features/match_setup/widgets/player_picker_dialog.dart';
 
 // ---------------------------------------------------------------------------
 

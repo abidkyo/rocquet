@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/core/constants/app_destinations.dart';
-import 'package:runout/core/theme/app_color_scheme.dart';
-import 'package:runout/core/theme/app_text_theme.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/shared/widgets/app_logo.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/core/constants/app_destinations.dart';
+import 'package:rocquet/core/theme/app_color_scheme.dart';
+import 'package:rocquet/core/theme/app_text_theme.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/shared/widgets/app_logo.dart';
 
 /// Navigation shown beside page content on wide layouts.
 class HomeSidebar extends StatelessWidget {

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/domain/enums/foul.dart';
-import 'package:runout/features/match/widgets/ball_button.dart';
-import 'package:runout/features/match/widgets/sp_scoring_dialog.dart';
-import 'package:runout/shared/widgets/choice_button.dart';
+import 'package:rocquet/domain/enums/foul.dart';
+import 'package:rocquet/features/match/widgets/ball_button.dart';
+import 'package:rocquet/features/match/widgets/sp_scoring_dialog.dart';
+import 'package:rocquet/shared/widgets/choice_button.dart';
 
 // ---------------------------------------------------------------------------
 

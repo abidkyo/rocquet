@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/app.dart';
-import 'package:runout/core/constants/app_color.dart';
-import 'package:runout/core/settings/app_settings.dart';
-import 'package:runout/core/theme/app_theme.dart';
-import 'package:runout/data/repositories/settings_repository.dart';
-import 'package:runout/features/home/home_page.dart';
-import 'package:runout/features/settings/settings_page.dart';
+import 'package:rocquet/app.dart';
+import 'package:rocquet/core/constants/app_color.dart';
+import 'package:rocquet/core/settings/app_settings.dart';
+import 'package:rocquet/core/theme/app_theme.dart';
+import 'package:rocquet/data/repositories/settings_repository.dart';
+import 'package:rocquet/features/home/home_page.dart';
+import 'package:rocquet/features/settings/settings_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -99,7 +99,7 @@ Future<void> _pump(
   await settingsRepository.load();
 
   await tester.pumpWidget(
-    RunoutApp(
+    RocquetApp(
       settingsRepository: settingsRepository,
       playerRepository: FakePlayerRepository(),
       matchRepository: FakeMatchRepository(),

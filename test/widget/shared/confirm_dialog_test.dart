@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/shared/widgets/confirm_dialog.dart';
+import 'package:rocquet/shared/widgets/confirm_dialog.dart';
 
 // ---------------------------------------------------------------------------
 

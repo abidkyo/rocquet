@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Rocquet
+Comment=Billiard scoring app
+Exec=rocquet
+Icon=rocquet
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupWMClass=com.abidkyo.rocquet

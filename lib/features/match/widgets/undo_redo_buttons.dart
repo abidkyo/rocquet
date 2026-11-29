@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/features/match/widgets/icon_label_button.dart';
+import 'package:rocquet/features/match/widgets/icon_label_button.dart';
 
 /// Undo and redo controls for the match page.
 class UndoRedoButtons extends StatelessWidget {

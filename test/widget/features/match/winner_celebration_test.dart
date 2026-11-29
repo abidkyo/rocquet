@@ -1,7 +1,7 @@
 import 'package:flutter_confetti/flutter_confetti.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/features/match/widgets/winner_celebration.dart';
+import 'package:rocquet/features/match/widgets/winner_celebration.dart';
 
 // ---------------------------------------------------------------------------
 

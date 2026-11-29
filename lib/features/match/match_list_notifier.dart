@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:runout/data/repositories/match_repository.dart';
-import 'package:runout/domain/models/match.dart';
+import 'package:rocquet/data/repositories/match_repository.dart';
+import 'package:rocquet/domain/models/match.dart';
 
 /// Signals list screens to re-read stored matches after a write.
 ///

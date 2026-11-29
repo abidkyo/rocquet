@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/shared/widgets/match_card.dart';
-import 'package:runout/shared/widgets/match_grid.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/shared/widgets/match_card.dart';
+import 'package:rocquet/shared/widgets/match_grid.dart';
 
 import '../../unit/helpers/factories.dart';
 

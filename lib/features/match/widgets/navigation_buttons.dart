@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/features/match/widgets/icon_label_button.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/features/match/widgets/icon_label_button.dart';
 
 /// Discard, setup, and home controls for the match page.
 class NavigationButtons extends StatelessWidget {

@@ -1,4 +1,4 @@
-# Runout — Agent Guide
+# Rocquet — Agent Guide
 
 A cross-platform billiard scoring app built with Flutter. Provider is the only
 state-management solution. Web is the primary development target.
@@ -40,7 +40,7 @@ Maintain compatibility with Android, iOS, Linux, macOS, and Windows.
 - Extract reusable widgets into widget classes. Don't return widgets from
   methods.
 - Keep feature widgets under `features/<feature>/widgets/`.
-- Use `package:runout/...` imports, never relative imports.
+- Use `package:rocquet/...` imports, never relative imports.
 - Keep one model per file in `domain/models/` and one enum per file in
   `domain/enums/`.
 

@@ -15,9 +15,9 @@ and shared never import features; domain is pure Dart.
 ## App shell
 
 - `main` opens the local database, loads settings, players, and matches, then
-  passes repositories to `RunoutApp` through `AppProviders`. A load failure
+  passes repositories to `RocquetApp` through `AppProviders`. A load failure
   continues with default settings, empty repositories, and one warning.
-- `RunoutApp` owns settings and applies theme, color, and text scale
+- `RocquetApp` owns settings and applies theme, color, and text scale
   immediately.
 - Home uses a bottom navigation bar when compact and a sidebar when wide.
   Settings is a tab.

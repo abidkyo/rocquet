@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/theme/theme_extension.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
 
 /// The home page welcome panel and primary action.
 class HomeHero extends StatelessWidget {

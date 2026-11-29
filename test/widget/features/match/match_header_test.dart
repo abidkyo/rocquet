@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/features/match/match_timer_notifier.dart';
-import 'package:runout/features/match/widgets/match_header.dart';
-import 'package:runout/features/match/widgets/match_timer.dart';
+import 'package:rocquet/features/match/match_timer_notifier.dart';
+import 'package:rocquet/features/match/widgets/match_header.dart';
+import 'package:rocquet/features/match/widgets/match_timer.dart';
 
 import '../../../unit/helpers/factories.dart';
 

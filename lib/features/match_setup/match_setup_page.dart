@@ -1,21 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/core/constants/match_limits.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/data/repositories/player_repository.dart';
-import 'package:runout/domain/enums/game_type.dart';
-import 'package:runout/domain/models/player.dart';
-import 'package:runout/features/match/match_page.dart';
-import 'package:runout/features/match_setup/match_setup_notifier.dart';
-import 'package:runout/features/match_setup/widgets/break_format_selector.dart';
-import 'package:runout/features/match_setup/widgets/game_type_selector.dart';
-import 'package:runout/features/match_setup/widgets/mode_selector.dart';
-import 'package:runout/features/match_setup/widgets/number_stepper.dart';
-import 'package:runout/features/match_setup/widgets/player_panel.dart';
-import 'package:runout/features/match_setup/widgets/player_picker_dialog.dart';
-import 'package:runout/features/match_setup/widgets/setup_actions.dart';
-import 'package:runout/shared/widgets/app_snack_bar.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/constants/match_limits.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/data/repositories/player_repository.dart';
+import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/features/match/match_page.dart';
+import 'package:rocquet/features/match_setup/match_setup_notifier.dart';
+import 'package:rocquet/features/match_setup/widgets/break_format_selector.dart';
+import 'package:rocquet/features/match_setup/widgets/game_type_selector.dart';
+import 'package:rocquet/features/match_setup/widgets/mode_selector.dart';
+import 'package:rocquet/features/match_setup/widgets/number_stepper.dart';
+import 'package:rocquet/features/match_setup/widgets/player_panel.dart';
+import 'package:rocquet/features/match_setup/widgets/player_picker_dialog.dart';
+import 'package:rocquet/features/match_setup/widgets/setup_actions.dart';
+import 'package:rocquet/shared/widgets/app_snack_bar.dart';
 
 /// Setup page. Lets the user pick players and match settings.
 class MatchSetupPage extends StatelessWidget {

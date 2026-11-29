@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_constants.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
 
 /// Shows a single app-wide snackbar, replacing any current one.
 ///

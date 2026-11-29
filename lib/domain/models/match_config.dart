@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:runout/domain/enums/break_format.dart';
-import 'package:runout/domain/enums/game_type.dart';
-import 'package:runout/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/enums/break_format.dart';
+import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/enums/match_mode.dart';
 
 part 'match_config.freezed.dart';
 part 'match_config.g.dart';

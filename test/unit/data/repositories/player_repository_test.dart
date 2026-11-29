@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/data/local/app_database.dart';
-import 'package:runout/data/repositories/player_repository.dart';
+import 'package:rocquet/data/local/app_database.dart';
+import 'package:rocquet/data/repositories/player_repository.dart';
 
 void main() {
   late AppDatabase database;

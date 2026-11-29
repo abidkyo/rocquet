@@ -41,7 +41,7 @@ fixed heights.
 
 - Opens from the home app bar on compact layouts and from the sidebar footer on
   wide layouts.
-- Shows the Runout logo, name, slogan, description, version, third-party
+- Shows the Rocquet logo, name, slogan, description, version, third-party
   licenses, data/privacy policy, and the portfolio address.
 - Licenses opens Flutter's built-in license page; the privacy policy stays
   inline.

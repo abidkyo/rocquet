@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/home/widgets/home_hero.dart';
-import 'package:runout/features/match/match_list_notifier.dart';
-import 'package:runout/shared/widgets/empty_state.dart';
-import 'package:runout/shared/widgets/match_grid.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/home/widgets/home_hero.dart';
+import 'package:rocquet/features/match/match_list_notifier.dart';
+import 'package:rocquet/shared/widgets/empty_state.dart';
+import 'package:rocquet/shared/widgets/match_grid.dart';
 
 /// The Home tab content.
 class HomeContent extends StatelessWidget {

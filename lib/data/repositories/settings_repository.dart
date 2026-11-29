@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_color.dart';
-import 'package:runout/core/settings/app_settings.dart';
+import 'package:rocquet/core/constants/app_color.dart';
+import 'package:rocquet/core/settings/app_settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Persists and restores app settings.

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/shared/widgets/match_card.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/shared/widgets/match_card.dart';
 
 /// Lays out [MatchCard]s in two columns on wide widths and one otherwise.
 class MatchGrid extends StatelessWidget {

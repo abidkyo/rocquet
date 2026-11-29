@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/data/local/app_database.dart';
-import 'package:runout/data/local/match_codec.dart';
-import 'package:runout/data/repositories/match_repository.dart';
-import 'package:runout/domain/models/match.dart';
+import 'package:rocquet/data/local/app_database.dart';
+import 'package:rocquet/data/local/match_codec.dart';
+import 'package:rocquet/data/repositories/match_repository.dart';
+import 'package:rocquet/domain/models/match.dart';
 
 import '../../helpers/factories.dart';
 

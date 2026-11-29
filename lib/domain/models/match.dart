@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:runout/core/constants/match_defaults.dart';
-import 'package:runout/domain/enums/game_type.dart';
-import 'package:runout/domain/models/match_config.dart';
-import 'package:runout/domain/models/match_side.dart';
+import 'package:rocquet/core/constants/match_defaults.dart';
+import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/models/match_config.dart';
+import 'package:rocquet/domain/models/match_side.dart';
 
 part 'match.freezed.dart';
 part 'match.g.dart';

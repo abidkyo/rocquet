@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:runout/core/constants/persistence_defaults.dart';
-import 'package:runout/data/repositories/match_repository.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match/match_notifier.dart';
+import 'package:rocquet/core/constants/persistence_defaults.dart';
+import 'package:rocquet/data/repositories/match_repository.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match/match_notifier.dart';
 
 /// Keeps the stored match in sync with [MatchNotifier].
 ///

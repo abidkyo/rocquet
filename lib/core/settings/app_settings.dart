@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_color.dart';
+import 'package:rocquet/core/constants/app_color.dart';
 
 /// User-selectable app settings.
 @immutable

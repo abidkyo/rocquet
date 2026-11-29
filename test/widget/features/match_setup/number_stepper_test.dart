@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/features/match_setup/widgets/number_stepper.dart';
+import 'package:rocquet/features/match_setup/widgets/number_stepper.dart';
 
 void main() {
   group('NumberStepper — rendering', () {

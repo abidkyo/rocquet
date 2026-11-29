@@ -1,9 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/core/constants/app_constants.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
 
 void main() {
+  test('app uses the Rocquet brand', () {
+    expect(AppConstants.appName, 'Rocquet');
+    expect(AppConstants.appTitle, 'ROCQUET');
+  });
+
   test('app version matches pubspec', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     final version = RegExp(

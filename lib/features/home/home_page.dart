@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/core/constants/app_destinations.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/core/theme/app_color_scheme.dart';
-import 'package:runout/core/theme/app_text_theme.dart';
-import 'package:runout/core/theme/theme_extension.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/about/about_page.dart';
-import 'package:runout/features/history/match_history_page.dart';
-import 'package:runout/features/home/widgets/home_content.dart';
-import 'package:runout/features/home/widgets/home_sidebar.dart';
-import 'package:runout/features/match/match_page.dart';
-import 'package:runout/features/match_setup/match_setup_page.dart';
-import 'package:runout/features/settings/settings_page.dart';
-import 'package:runout/shared/widgets/app_logo.dart';
-import 'package:runout/shared/widgets/empty_state.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/core/constants/app_destinations.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/theme/app_color_scheme.dart';
+import 'package:rocquet/core/theme/app_text_theme.dart';
+import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/about/about_page.dart';
+import 'package:rocquet/features/history/match_history_page.dart';
+import 'package:rocquet/features/home/widgets/home_content.dart';
+import 'package:rocquet/features/home/widgets/home_sidebar.dart';
+import 'package:rocquet/features/match/match_page.dart';
+import 'package:rocquet/features/match_setup/match_setup_page.dart';
+import 'package:rocquet/features/settings/settings_page.dart';
+import 'package:rocquet/shared/widgets/app_logo.dart';
+import 'package:rocquet/shared/widgets/empty_state.dart';
 
 /// Entry screen and app shell.
 class HomePage extends StatelessWidget {
@@ -80,7 +80,7 @@ class _HomeShellState extends State<_HomeShell> {
                     IconButton(
                       onPressed: () => _openAbout(context),
                       icon: const Icon(Icons.info_outline_rounded),
-                      tooltip: 'About Runout',
+                      tooltip: 'About Rocquet',
                     ),
                   ],
                   actionsPadding: const EdgeInsets.only(right: 8),

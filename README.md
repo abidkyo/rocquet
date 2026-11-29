@@ -1,8 +1,8 @@
-# Runout
+# Rocquet
 
 A billiard scoring app for 8-ball, 9-ball, 10-ball, and straight pool.
 
-**Runout** keeps score for singles, doubles, and three-player matches with live
+**Rocquet** keeps score for singles, doubles, and three-player matches with live
 scoring, undo/redo, a match timer, and match history. It runs on the web and
 builds for Android, iOS, Linux, macOS, and Windows. It works offline after the
 first load.
@@ -46,7 +46,7 @@ any static host over HTTPS. If the app is hosted under a subpath, pass it as the
 base href:
 
 ```bash
-flutter build web --release --wasm --no-web-resources-cdn --base-href /runout/
+flutter build web --release --wasm --no-web-resources-cdn --base-href /rocquet/
 ```
 
 ### Other platforms
@@ -68,7 +68,7 @@ macOS, and Windows builds are available from source.
 
 ## Data and privacy
 
-**Runout** has no account, analytics, or backend. Matches, players, and settings
+**Rocquet** has no account, analytics, or backend. Matches, players, and settings
 stay in the browser or app storage on your device. Clearing site data removes
 them. There is no sync or backup.
 

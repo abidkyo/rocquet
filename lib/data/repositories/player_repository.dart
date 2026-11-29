@@ -1,8 +1,8 @@
 import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
-import 'package:runout/data/local/app_database.dart';
-import 'package:runout/data/local/player_codec.dart';
-import 'package:runout/domain/models/player.dart';
+import 'package:rocquet/data/local/app_database.dart';
+import 'package:rocquet/data/local/player_codec.dart';
+import 'package:rocquet/domain/models/player.dart';
 import 'package:uuid/uuid.dart';
 
 /// Provides access to the list of known players.

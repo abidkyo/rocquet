@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/data/repositories/match_repository.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/history/match_history_page.dart';
-import 'package:runout/features/match/match_list_notifier.dart';
-import 'package:runout/shared/widgets/match_card.dart';
+import 'package:rocquet/data/repositories/match_repository.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/history/match_history_page.dart';
+import 'package:rocquet/features/match/match_list_notifier.dart';
+import 'package:rocquet/shared/widgets/match_card.dart';
 
 import '../../../unit/helpers/factories.dart';
 import '../../../unit/helpers/fake_repositories.dart';

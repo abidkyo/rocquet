@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_color.dart';
-import 'package:runout/core/theme/app_text_theme.dart';
+import 'package:rocquet/core/constants/app_color.dart';
+import 'package:rocquet/core/theme/app_text_theme.dart';
 
 class AppTheme {
   // Private constructor to prevent instantiation.

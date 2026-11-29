@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Use when drafting or creating a git commit in the Runout repository, including grouping changed files and selecting the FIX, ENH, MNT, DOC, or STY type.
+description: Use when drafting or creating a git commit in the Rocquet repository, including grouping changed files and selecting the FIX, ENH, MNT, DOC, or STY type.
 ---
 
 # Commit
@@ -23,7 +23,7 @@ separated, not `type(scope):` punctuation.
   period.
 - `<component/feature>` names the touched area. Prefer existing names: `match`,
   `match_setup`, `home`, `manager_link`, `tournament`, layers `domain`, `data`,
-  `core`, `shared`, app-wide `runout`, and `test` for test-only infrastructure.
+  `core`, `shared`, app-wide `rocquet`, and `test` for test-only infrastructure.
 - When tests accompany a feature, use the feature component, not `test`.
 - Verify the width before committing: `echo -n "$title" | wc -c`.
 

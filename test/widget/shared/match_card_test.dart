@@ -1,9 +1,9 @@
 import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/domain/enums/match_mode.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/shared/widgets/match_card.dart';
+import 'package:rocquet/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/shared/widgets/match_card.dart';
 
 import '../../unit/helpers/factories.dart';
 

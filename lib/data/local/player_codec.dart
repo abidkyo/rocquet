@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:runout/domain/models/player.dart';
+import 'package:rocquet/domain/models/player.dart';
 
 /// Encodes and decodes versioned player snapshots.
 abstract final class PlayerCodec {

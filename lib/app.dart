@@ -1,15 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/core/theme/app_theme.dart';
-import 'package:runout/data/repositories/match_repository.dart';
-import 'package:runout/data/repositories/player_repository.dart';
-import 'package:runout/data/repositories/settings_repository.dart';
-import 'package:runout/features/home/home_page.dart';
-import 'package:runout/features/match/match_list_notifier.dart';
-import 'package:runout/features/settings/settings_notifier.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/core/theme/app_theme.dart';
+import 'package:rocquet/data/repositories/match_repository.dart';
+import 'package:rocquet/data/repositories/player_repository.dart';
+import 'package:rocquet/data/repositories/settings_repository.dart';
+import 'package:rocquet/features/home/home_page.dart';
+import 'package:rocquet/features/match/match_list_notifier.dart';
+import 'package:rocquet/features/settings/settings_notifier.dart';
 
-class RunoutApp extends StatelessWidget {
+class RocquetApp extends StatelessWidget {
   const new({
     required this.settingsRepository,
     required this.playerRepository,
@@ -28,13 +28,13 @@ class RunoutApp extends StatelessWidget {
       matchRepository: matchRepository,
       child: ChangeNotifierProvider(
         create: (_) => SettingsNotifier(settingsRepository),
-        child: const _RunoutAppView(),
+        child: const _RocquetAppView(),
       ),
     );
   }
 }
 
-class _RunoutAppView extends StatelessWidget {
+class _RocquetAppView extends StatelessWidget {
   const new();
 
   @override

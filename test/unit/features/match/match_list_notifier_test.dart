@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/domain/models/match.dart';
-import 'package:runout/features/match/match_list_notifier.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/features/match/match_list_notifier.dart';
 
 import '../../helpers/factories.dart';
 import '../../helpers/fake_repositories.dart';

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:runout/core/constants/layout_breakpoints.dart';
-import 'package:runout/domain/enums/match_mode.dart';
-import 'package:runout/domain/models/player.dart';
-import 'package:runout/features/match_setup/match_setup_notifier.dart';
-import 'package:runout/features/match_setup/widgets/player_panel.dart';
+import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/features/match_setup/match_setup_notifier.dart';
+import 'package:rocquet/features/match_setup/widgets/player_panel.dart';
 
 // ---------------------------------------------------------------------------
 

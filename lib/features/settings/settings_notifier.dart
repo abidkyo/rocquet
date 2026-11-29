@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_color.dart';
-import 'package:runout/core/settings/app_settings.dart';
-import 'package:runout/data/repositories/settings_repository.dart';
+import 'package:rocquet/core/constants/app_color.dart';
+import 'package:rocquet/core/settings/app_settings.dart';
+import 'package:rocquet/data/repositories/settings_repository.dart';
 
 /// Holds the app settings and persists changes.
 ///

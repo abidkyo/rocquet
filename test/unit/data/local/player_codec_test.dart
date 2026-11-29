@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:runout/data/local/player_codec.dart';
-import 'package:runout/domain/models/player.dart';
+import 'package:rocquet/data/local/player_codec.dart';
+import 'package:rocquet/domain/models/player.dart';
 
 void main() {
   const player = Player(

@@ -55,14 +55,14 @@ static void my_application_activate(GApplication* application) {
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
-    gtk_header_bar_set_title(header_bar, "Runout");
+    gtk_header_bar_set_title(header_bar, "Rocquet");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
   } else {
-    gtk_window_set_title(window, "Runout");
+    gtk_window_set_title(window, "Rocquet");
   }
 
-  g_autofree gchar* linux_icon_path = get_flutter_asset_path("assets/icons/runout-icon.png");
+  g_autofree gchar* linux_icon_path = get_flutter_asset_path("assets/icons/rocquet-icon.png");
   gtk_window_set_icon_from_file(window, linux_icon_path, NULL);
   gtk_window_set_default_size(window, 1280, 720);
 

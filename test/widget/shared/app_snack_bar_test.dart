@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/core/constants/app_constants.dart';
-import 'package:runout/shared/widgets/app_snack_bar.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
+import 'package:rocquet/shared/widgets/app_snack_bar.dart';
 
 // ---------------------------------------------------------------------------
 

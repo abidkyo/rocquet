@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:runout/shared/widgets/choice_button.dart';
+import 'package:rocquet/shared/widgets/choice_button.dart';
 
 // ---------------------------------------------------------------------------
 

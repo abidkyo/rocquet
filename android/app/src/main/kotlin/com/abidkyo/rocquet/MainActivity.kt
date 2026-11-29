@@ -1,4 +1,4 @@
-package com.abidkyo.runout
+package com.abidkyo.rocquet
 
 import io.flutter.embedding.android.FlutterActivity
 
