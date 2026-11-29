@@ -9,7 +9,7 @@ abstract final class AppConstants {
       'A billiard scoring app for 8-ball, 9-ball, 10-ball, and straight pool.';
 
   /// Displayed version; keep in sync with `pubspec.yaml`.
-  static const String appVersion = '0.1.0';
+  static const String appVersion = '0.2.0';
   static const String legalese = '© 2026 abidkyo. All rights reserved.';
   static const String portfolioSite = 'abidkyo.github.io';
 

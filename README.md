@@ -7,7 +7,7 @@ scoring, undo/redo, a match timer, and match history. It runs on the web and
 builds for Android, iOS, Linux, macOS, and Windows. It works offline after the
 first load.
 
-**Version 0.1.0** · [Changelog](CHANGELOG.md)
+**Version 0.2.0** · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -63,8 +63,8 @@ Apple builds require macOS and Xcode; not tested.
 
 ## Status
 
-0.1.0 is the first public release and ships the web build. Android, iOS, Linux,
-macOS, and Windows builds are available from source.
+0.2.0 is the current release and ships the web build under the new Rocquet
+name. Android, iOS, Linux, macOS, and Windows builds are available from source.
 
 ## Data and privacy
 

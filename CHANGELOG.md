@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 — 2026-11-29
+
+Rocquet rebrand.
+
+- Renamed the app to Rocquet across the interface, web metadata, package, and
+  native builds.
+- Changed the app IDs and local database name, so existing installs start with
+  empty local data.
+- Fixed the hardcoded blue web background and theme color; the browser default
+  is now used.
+
 ## 0.1.0 — 2026-11-27
 
 Initial public web release.

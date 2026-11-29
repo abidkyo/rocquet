@@ -14,8 +14,8 @@ Flow: home → setup → match.
 
 ## Status
 
-0.1.0 is the first public release, shipping the core match flow on the web.
-Player management, match details, and tournaments are next.
+0.2.0 is the current release, shipping the core match flow on the web as
+Rocquet. Player management, match details, and tournaments are next.
 
 ## Open questions
 
