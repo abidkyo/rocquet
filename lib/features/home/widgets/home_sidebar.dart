@@ -24,7 +24,7 @@ class HomeSidebar extends StatelessWidget {
     final colors = context.colors;
 
     return Container(
-      width: 240,
+      width: 280,
       decoration: BoxDecoration(
         color: colors.surfaceContainerLow,
         border: Border(

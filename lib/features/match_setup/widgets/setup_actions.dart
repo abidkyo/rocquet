@@ -11,6 +11,9 @@ class SetupActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const padding = EdgeInsets.all(16);
+    const minimumSize = Size(96, 56);
+
     return Container(
       decoration: BoxDecoration(
         border: Border(
@@ -34,7 +37,8 @@ class SetupActions extends StatelessWidget {
                 OutlinedButton(
                   onPressed: onCancel,
                   style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 56),
+                    minimumSize: minimumSize,
+                    padding: padding,
                     textStyle: context.textTheme.titleMedium,
                   ),
                   child: const Text('Cancel'),
@@ -42,10 +46,11 @@ class SetupActions extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: onStart,
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size(0, 56),
+                    minimumSize: minimumSize,
+                    padding: padding,
                     textStyle: context.textTheme.titleMedium,
                   ),
-                  icon: const Icon(Icons.play_arrow_rounded),
+                  icon: const Icon(Icons.play_arrow_rounded, size: 20),
                   label: const Text('Start Match'),
                 ),
               ],

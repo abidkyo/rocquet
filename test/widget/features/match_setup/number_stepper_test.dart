@@ -138,8 +138,7 @@ void main() {
     testWidgets('narrow width puts the step pairs beside the value', (
       tester,
     ) async {
-      _setWidth(tester, 349);
-      await tester.pumpWidget(_host(value: 5, min: 1, max: 99));
+      await tester.pumpWidget(_host(value: 5, min: 1, max: 99, width: 419));
 
       final value = tester.getCenter(find.text('5'));
       final minusOne = tester.getCenter(find.text('-1'));
@@ -156,8 +155,7 @@ void main() {
     testWidgets('wide width puts the value between the step pairs', (
       tester,
     ) async {
-      _setWidth(tester, 350);
-      await tester.pumpWidget(_host(value: 5, min: 1, max: 99));
+      await tester.pumpWidget(_host(value: 5, min: 1, max: 99, width: 420));
 
       final value = tester.getCenter(find.text('5'));
       final minusTen = tester.getCenter(find.text('-10'));
@@ -173,10 +171,8 @@ void main() {
     testWidgets('narrow layout does not overflow at 2x text scale', (
       tester,
     ) async {
-      _setWidth(tester, 300);
       _setTextScale(tester, 2);
-
-      await tester.pumpWidget(_host(value: 999, min: 1, max: 999));
+      await tester.pumpWidget(_host(value: 999, min: 1, max: 999, width: 300));
 
       expect(tester.takeException(), isNull);
     });
@@ -184,10 +180,9 @@ void main() {
     testWidgets('wide layout does not overflow at 2x text scale', (
       tester,
     ) async {
-      _setWidth(tester, 500);
       _setTextScale(tester, 2);
 
-      await tester.pumpWidget(_host(value: 999, min: 1, max: 999));
+      await tester.pumpWidget(_host(value: 999, min: 1, max: 999, width: 500));
 
       expect(tester.takeException(), isNull);
     });
@@ -195,12 +190,6 @@ void main() {
 }
 
 // ---------------------------------------------------------------------------
-
-void _setWidth(WidgetTester tester, double width) {
-  tester.view.physicalSize = Size(width, 600);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(tester.view.reset);
-}
 
 void _setTextScale(WidgetTester tester, double scale) {
   tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -214,14 +203,18 @@ Widget _host({
   required int min,
   required int max,
   ValueChanged<int>? onChanged,
+  double width = 800,
 }) {
   return MaterialApp(
     home: Scaffold(
-      body: _StepperHost(
-        initialValue: value,
-        min: min,
-        max: max,
-        onChanged: onChanged,
+      body: SizedBox(
+        width: width,
+        child: _StepperHost(
+          initialValue: value,
+          min: min,
+          max: max,
+          onChanged: onChanged,
+        ),
       ),
     ),
   );

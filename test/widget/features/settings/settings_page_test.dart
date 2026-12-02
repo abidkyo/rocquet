@@ -150,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(notifier.textScale, AppSettings.maxTextScale);
-    expect(find.text('150%'), findsOneWidget);
+    expect(find.text('200%'), findsOneWidget);
     expect(_textScale(tester), AppSettings.maxTextScale);
     expect(
       tester.getSize(find.text('Efren Reyes')).height,

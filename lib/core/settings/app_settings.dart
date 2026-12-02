@@ -17,7 +17,7 @@ class AppSettings {
   static const double minTextScale = 1;
 
   /// Highest selectable text scale.
-  static const double maxTextScale = 1.5;
+  static const double maxTextScale = 2;
 
   /// Settings used when nothing has been saved yet.
   static const AppSettings defaults = AppSettings(

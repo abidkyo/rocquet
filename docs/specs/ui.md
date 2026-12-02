@@ -30,7 +30,7 @@ fixed heights.
 
 - One appearance card with Theme, Color, and Text Size.
 - Theme: System, Light, or Dark. Color: Blue or Green.
-- Text Size: 100–150% in 5% steps. It applies across the app and overrides the
+- Text Size: 100–200% in 10% steps. It applies across the app and overrides the
   system scale.
 - Defaults: System, Blue, 100%.
 - Changes apply and persist immediately; there is no Save action.
