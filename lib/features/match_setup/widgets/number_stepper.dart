@@ -108,14 +108,14 @@ class _NumberStepperState extends State<NumberStepper> {
             children: [
               valueText,
               Column(
-                spacing: 8,
+                spacing: 16,
                 children: [
                   Row(
-                    spacing: 8,
+                    spacing: 16,
                     children: [decreaseOne, increaseOne],
                   ),
                   Row(
-                    spacing: 8,
+                    spacing: 16,
                     children: [decreaseTen, increaseTen],
                   ),
                 ],
@@ -127,12 +127,12 @@ class _NumberStepperState extends State<NumberStepper> {
         return Row(
           children: [
             Row(
-              spacing: 8,
+              spacing: 16,
               children: [decreaseTen, decreaseOne],
             ),
             Expanded(child: valueText),
             Row(
-              spacing: 8,
+              spacing: 16,
               children: [increaseOne, increaseTen],
             ),
           ],

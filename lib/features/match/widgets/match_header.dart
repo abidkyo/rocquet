@@ -30,13 +30,12 @@ class MatchHeader extends StatelessWidget {
       children: [
         Expanded(
           child: Column(
-            spacing: 4,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 config.gameType.displayName,
                 style: context.textTheme.titleLarge?.copyWith(
-                  fontSize: isCompact ? 22 : 24,
+                  fontSize: isCompact ? 22 : 26,
                   fontWeight: FontWeight.w700,
                 ),
                 maxLines: 1,
@@ -45,7 +44,7 @@ class MatchHeader extends StatelessWidget {
               Text(
                 _target,
                 style: context.textTheme.bodyLarge?.copyWith(
-                  fontSize: isCompact ? 16 : 18,
+                  fontSize: isCompact ? 16 : 20,
                   fontWeight: FontWeight.w500,
                   color: context.colors.onSurfaceVariant,
                 ),

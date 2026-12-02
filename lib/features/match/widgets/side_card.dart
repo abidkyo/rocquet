@@ -44,7 +44,7 @@ class SideCard extends StatelessWidget {
     final borderColor = isBreaker || isWinner
         ? context.colors.primary
         : context.colors.outlineVariant;
-    final borderWidth = isCompact ? 2.0 : 4.0;
+    final borderWidth = isCompact ? 4.0 : 8.0;
 
     final stateLabel = isWinner
         ? 'Winner'

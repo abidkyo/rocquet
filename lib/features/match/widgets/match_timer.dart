@@ -22,12 +22,12 @@ class MatchTimer extends StatelessWidget {
       children: [
         Icon(
           Icons.schedule_rounded,
-          size: isCompact ? 20 : 22,
+          size: isCompact ? 20 : 24,
         ),
         Text(
           formatted,
           style: context.textTheme.titleLarge?.copyWith(
-            fontSize: isCompact ? 18 : 20,
+            fontSize: isCompact ? 18 : 22,
             fontWeight: FontWeight.w500,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
