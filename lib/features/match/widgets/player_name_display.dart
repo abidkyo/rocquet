@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/core/theme/app_color_scheme.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
 import 'package:rocquet/domain/models/match_side.dart';
 
 /// Displays the players of a side.

@@ -1,7 +1,7 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/constants/app_constants.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 
 // Rocquet logo.
 class AppLogo extends StatelessWidget {

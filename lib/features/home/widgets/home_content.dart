@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/domain/models/match.dart';
 import 'package:rocquet/features/home/widgets/home_hero.dart';
 import 'package:rocquet/features/match/match_list_notifier.dart';

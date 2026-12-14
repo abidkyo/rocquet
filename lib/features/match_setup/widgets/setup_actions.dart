@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 
 /// Start / Cancel action bar at the bottom of the setup page.
 class SetupActions extends StatelessWidget {

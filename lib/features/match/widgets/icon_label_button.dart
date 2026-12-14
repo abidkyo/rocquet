@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 
 /// Icon with an optional label, collapsing to a tooltip on compact widths.
 class IconLabelButton extends StatelessWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter_confetti/flutter_confetti.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 
 /// Plays a one-shot confetti celebration when a winner is decided.
 ///

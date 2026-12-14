@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/constants/app_constants.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/shared/widgets/app_logo.dart';
 
 const String _privacyPolicy =

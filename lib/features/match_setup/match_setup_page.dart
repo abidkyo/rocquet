@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
 import 'package:rocquet/core/constants/match_limits.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/data/repositories/player_repository.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
 import 'package:rocquet/domain/models/player.dart';

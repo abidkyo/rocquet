@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
-import 'package:rocquet/core/theme/theme_extension.dart';
+import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
 import 'package:rocquet/domain/models/match_config.dart';
 import 'package:rocquet/features/match/widgets/match_timer.dart';
