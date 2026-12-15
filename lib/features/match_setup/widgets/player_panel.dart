@@ -174,7 +174,11 @@ class _EmptySlot extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 8,
       children: [
-        Icon(Icons.add, size: 20, color: color),
+        Icon(
+          Icons.add,
+          size: context.textScaleLerp(from: 20, to: 36),
+          color: color,
+        ),
         Text(
           'Select player',
           style: context.textTheme.headlineSmall?.copyWith(color: color),

@@ -26,8 +26,8 @@ class BallButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: width,
-      width: width,
+      height: context.textScaleLerp(from: width, to: width * 1.2),
+      width: context.textScaleLerp(from: width, to: width * 1.2),
       child: OutlinedButton(
         onPressed: onTap,
         style: OutlinedButton.styleFrom(

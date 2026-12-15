@@ -24,7 +24,7 @@ class HomeSidebar extends StatelessWidget {
     final colors = context.colors;
 
     return Container(
-      width: 280,
+      width: context.textScaleLerp(from: 240, to: 280),
       decoration: BoxDecoration(
         color: colors.surfaceContainerLow,
         border: Border(
@@ -84,7 +84,7 @@ class _Header extends StatelessWidget {
     return Column(
       spacing: 8,
       children: [
-        const AppLogo(size: 80),
+        AppLogo(size: context.textScaleLerp(from: 80, to: 96)),
         Text(
           AppConstants.appTitle,
           style: context.textTheme.appTitle.copyWith(

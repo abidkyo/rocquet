@@ -235,7 +235,11 @@ class _Section extends StatelessWidget {
         Row(
           spacing: 8,
           children: [
-            Icon(icon, size: 20, color: context.colors.onSurfaceVariant),
+            Icon(
+              icon,
+              size: context.textScaleLerp(from: 18, to: 22),
+              color: context.colors.onSurfaceVariant,
+            ),
             Expanded(
               child: Text(title, style: context.textTheme.titleMedium),
             ),

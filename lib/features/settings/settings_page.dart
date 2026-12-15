@@ -171,7 +171,11 @@ class _Section extends StatelessWidget {
         Row(
           spacing: 8,
           children: [
-            Icon(icon, size: 20, color: context.colors.onSurfaceVariant),
+            Icon(
+              icon,
+              size: context.textScaleLerp(from: 18, to: 22),
+              color: context.colors.onSurfaceVariant,
+            ),
             Expanded(
               child: Text(title, style: context.textTheme.titleMedium),
             ),
@@ -216,7 +220,10 @@ class _ThemeSelector extends StatelessWidget {
       for (final mode in ThemeMode.values)
         ChoiceButton(
           label: _themeModeLabel(mode),
-          leading: Icon(_themeModeIcon(mode), size: 18),
+          leading: Icon(
+            _themeModeIcon(mode),
+            size: context.textScaleLerp(from: 18, to: 22),
+          ),
           selected: selected == mode,
           onPressed: () => onSelected(mode),
         ),
@@ -343,8 +350,8 @@ class _ColorSwatch extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: Container(
-        width: 18,
-        height: 18,
+        width: context.textScaleLerp(from: 16, to: 20),
+        height: context.textScaleLerp(from: 16, to: 20),
         decoration: BoxDecoration(
           color: color,
           shape: BoxShape.circle,

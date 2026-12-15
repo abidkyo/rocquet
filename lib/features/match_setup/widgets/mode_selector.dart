@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
+import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/domain/enums/match_mode.dart';
 import 'package:rocquet/features/match_setup/match_setup_notifier.dart';
 import 'package:rocquet/shared/widgets/choice_button.dart';
@@ -17,7 +18,10 @@ class ModeSelector extends StatelessWidget {
       for (final mode in MatchMode.values)
         ChoiceButton(
           label: mode.displayName,
-          leading: Icon(mode.icon, size: 18),
+          leading: Icon(
+            mode.icon,
+            size: context.textScaleLerp(from: 18, to: 22),
+          ),
           selected: notifier.mode == mode,
           onPressed: () => notifier.mode = mode,
         ),

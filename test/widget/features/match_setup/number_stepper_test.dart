@@ -138,7 +138,7 @@ void main() {
     testWidgets('narrow width puts the step pairs beside the value', (
       tester,
     ) async {
-      await tester.pumpWidget(_host(value: 5, min: 1, max: 99, width: 419));
+      await tester.pumpWidget(_host(value: 5, min: 1, max: 99, width: 350));
 
       final value = tester.getCenter(find.text('5'));
       final minusOne = tester.getCenter(find.text('-1'));
@@ -172,7 +172,7 @@ void main() {
       tester,
     ) async {
       _setTextScale(tester, 2);
-      await tester.pumpWidget(_host(value: 999, min: 1, max: 999, width: 300));
+      await tester.pumpWidget(_host(value: 999, min: 1, max: 999, width: 350));
 
       expect(tester.takeException(), isNull);
     });

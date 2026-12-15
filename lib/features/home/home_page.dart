@@ -68,14 +68,13 @@ class _HomeShellState extends State<_HomeShell> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isWide = constraints.maxWidth >= LayoutBreakpoints.wide;
-        final textScaler = MediaQuery.textScalerOf(context);
 
         return Scaffold(
           appBar: isWide
               ? null
               : AppBar(
                   automaticallyImplyLeading: false,
-                  toolbarHeight: textScaler.scale(64),
+                  toolbarHeight: context.textScaleLerp(from: 64, to: 84),
                   actions: [
                     IconButton(
                       onPressed: () => _openAbout(context),
@@ -88,7 +87,7 @@ class _HomeShellState extends State<_HomeShell> {
                     mainAxisSize: MainAxisSize.min,
                     spacing: 8,
                     children: [
-                      const AppLogo(size: 40),
+                      AppLogo(size: context.textScaleLerp(from: 40, to: 48)),
                       Expanded(
                         child: Column(
                           mainAxisSize: MainAxisSize.min,

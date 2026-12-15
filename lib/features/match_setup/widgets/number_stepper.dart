@@ -100,7 +100,8 @@ class _NumberStepperState extends State<NumberStepper> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isNarrow = constraints.maxWidth < 420;
+        final isNarrow =
+            constraints.maxWidth < context.textScaleLerp(from: 360, to: 420);
 
         if (isNarrow) {
           return Row(
@@ -179,8 +180,8 @@ class _StepButton extends StatelessWidget {
         onLongPress: enabled ? onLongPressStart : null,
         onLongPressUp: enabled ? onLongPressEnd : null,
         child: SizedBox(
-          width: 70,
-          height: 48,
+          width: context.textScaleLerp(from: 56, to: 72),
+          height: context.textScaleLerp(from: 48, to: 56),
           child: Center(
             child: Text(
               label,

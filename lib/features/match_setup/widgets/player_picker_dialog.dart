@@ -87,40 +87,47 @@ class _PlayerPickerDialogState extends State<PlayerPickerDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Select or add player'),
-      content: SizedBox(
-        width: 480,
-        height: 480,
-        child: Column(
-          spacing: 16,
-          children: [
-            _SearchField(
-              controller: _searchController,
-              enabled: !_isCreating,
-              onQueryChanged: (value) => setState(() {
-                _query = value.trim();
-                _errorMessage = null;
-              }),
-              onSubmitted: (_) => unawaited(_submit()),
-              onClear: () {
-                _searchController.clear();
-                setState(() {
-                  _query = '';
-                  _errorMessage = null;
-                });
-              },
-            ),
-            if (_errorMessage != null) _ErrorRow(message: _errorMessage!),
-            Expanded(
-              child: _PlayerList(
-                players: _filtered,
-                query: _query,
-                isCreating: _isCreating,
-                canCreate: _canCreate,
-                onCreate: () => unawaited(_create()),
+      content: Padding(
+        padding: EdgeInsets.all(context.textScaleLerp(from: 0, to: 16)),
+        child: SizedBox(
+          width: 480,
+          height: 480,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 16,
+            children: [
+              Text(
+                'Select or add player',
+                style: context.textTheme.headlineSmall,
               ),
-            ),
-          ],
+              _SearchField(
+                controller: _searchController,
+                enabled: !_isCreating,
+                onQueryChanged: (value) => setState(() {
+                  _query = value.trim();
+                  _errorMessage = null;
+                }),
+                onSubmitted: (_) => unawaited(_submit()),
+                onClear: () {
+                  _searchController.clear();
+                  setState(() {
+                    _query = '';
+                    _errorMessage = null;
+                  });
+                },
+              ),
+              if (_errorMessage != null) _ErrorRow(message: _errorMessage!),
+              Expanded(
+                child: _PlayerList(
+                  players: _filtered,
+                  query: _query,
+                  isCreating: _isCreating,
+                  canCreate: _canCreate,
+                  onCreate: () => unawaited(_create()),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
       actions: [

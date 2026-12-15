@@ -84,7 +84,10 @@ class MatchCard extends StatelessWidget {
               if (isPlaying) ...[
                 FilledButton.tonalIcon(
                   onPressed: onTap,
-                  icon: const Icon(Icons.play_arrow),
+                  icon: Icon(
+                    Icons.play_arrow,
+                    size: context.textScaleLerp(from: 18, to: 26),
+                  ),
                   label: const Text('Continue'),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.all(16),
@@ -160,13 +163,14 @@ class _PlayerRow extends StatelessWidget {
           child: isWinner
               ? Icon(
                   Icons.emoji_events,
+                  size: context.textScaleLerp(from: 22, to: 30),
                   color: context.colors.tertiary,
                   semanticLabel: 'Winner',
                 )
               : isPlaying
               ? Icon(
                   Icons.circle,
-                  size: 10,
+                  size: context.textScaleLerp(from: 10, to: 14),
                   color: context.colors.primary,
                 )
               : null,

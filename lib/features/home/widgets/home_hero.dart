@@ -44,7 +44,10 @@ class HomeHero extends StatelessWidget {
               const SizedBox(height: 24),
               FilledButton.icon(
                 onPressed: onNewMatch,
-                icon: const Icon(Icons.add),
+                icon: Icon(
+                  Icons.add_rounded,
+                  size: context.textScaleLerp(from: 18, to: 26),
+                ),
                 label: const Text('New Match'),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.all(16),

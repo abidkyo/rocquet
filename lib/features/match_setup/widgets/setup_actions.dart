@@ -50,7 +50,10 @@ class SetupActions extends StatelessWidget {
                     padding: padding,
                     textStyle: context.textTheme.titleMedium,
                   ),
-                  icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                  icon: Icon(
+                    Icons.play_arrow_rounded,
+                    size: context.textScaleLerp(from: 20, to: 36),
+                  ),
                   label: const Text('Start Match'),
                 ),
               ],

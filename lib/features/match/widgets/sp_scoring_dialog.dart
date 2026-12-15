@@ -42,60 +42,63 @@ class _SPScoringDialogState extends State<SPScoringDialog> {
 
     return AlertDialog(
       scrollable: true,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _Header(sideName: widget.sideName),
-          const SizedBox(height: 24),
-          _BallButtons(
-            enabled: !isBreakFoul,
-            remaining: widget.remaining,
-            selected: _selected,
-            onTap: (value) => setState(() => _selected = value),
-          ),
-          const SizedBox(height: 16),
-          _Info(
-            remaining: widget.remaining,
-            selected: _selected,
-            foul: _foul,
-          ),
-          const SizedBox(height: 8),
-          const PopupMenuDivider(thickness: 2),
-          const SizedBox(height: 8),
-          _FoulSelector(
-            value: _foul,
-            showBreakFoul: widget.showBreakFoul,
-            onPressed: (foul) => setState(() {
-              _foul = foul;
-              if (foul != Foul.breakFoul) _keepsTurn = false;
-            }),
-          ),
-          if (isBreakFoul) ...[
-            const SizedBox(height: 12),
-            _TurnSelector(
-              keepsTurn: _keepsTurn,
-              onPressed: (value) => setState(() => _keepsTurn = value),
+      content: Padding(
+        padding: EdgeInsets.all(context.textScaleLerp(from: 0, to: 16)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _Header(sideName: widget.sideName),
+            const SizedBox(height: 24),
+            _BallButtons(
+              enabled: !isBreakFoul,
+              remaining: widget.remaining,
+              selected: _selected,
+              onTap: (value) => setState(() => _selected = value),
+            ),
+            const SizedBox(height: 16),
+            _Info(
+              remaining: widget.remaining,
+              selected: _selected,
+              foul: _foul,
+            ),
+            const SizedBox(height: 8),
+            const PopupMenuDivider(thickness: 2),
+            const SizedBox(height: 8),
+            _FoulSelector(
+              value: _foul,
+              showBreakFoul: widget.showBreakFoul,
+              onPressed: (foul) => setState(() {
+                _foul = foul;
+                if (foul != Foul.breakFoul) _keepsTurn = false;
+              }),
+            ),
+            if (isBreakFoul) ...[
+              const SizedBox(height: 12),
+              _TurnSelector(
+                keepsTurn: _keepsTurn,
+                onPressed: (value) => setState(() => _keepsTurn = value),
+              ),
+            ],
+            const SizedBox(height: 8),
+            const PopupMenuDivider(thickness: 2),
+            const SizedBox(height: 8),
+            _NewRackButton(
+              onPressed: (value) => Navigator.of(context).pop<SPScoreResult>((
+                remaining: value,
+                keepsTurn: true,
+                foul: Foul.none,
+              )),
+            ),
+            const SizedBox(height: 16),
+            _NextButton(
+              onPressed: () => Navigator.of(context).pop<SPScoreResult>((
+                remaining: _selected,
+                keepsTurn: isBreakFoul && _keepsTurn,
+                foul: _foul,
+              )),
             ),
           ],
-          const SizedBox(height: 8),
-          const PopupMenuDivider(thickness: 2),
-          const SizedBox(height: 8),
-          _NewRackButton(
-            onPressed: (value) => Navigator.of(context).pop<SPScoreResult>((
-              remaining: value,
-              keepsTurn: true,
-              foul: Foul.none,
-            )),
-          ),
-          const SizedBox(height: 16),
-          _NextButton(
-            onPressed: () => Navigator.of(context).pop<SPScoreResult>((
-              remaining: _selected,
-              keepsTurn: isBreakFoul && _keepsTurn,
-              foul: _foul,
-            )),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -167,26 +170,29 @@ class _BallButtons extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final ballSize = (size.width / 10).clamp(40.0, 52.0);
 
-    return Column(
-      spacing: 8,
-      children: [
-        for (final row in _rows)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 8,
-            children: [
-              for (final value in row)
-                BallButton(
-                  width: ballSize,
-                  value: value,
-                  selected: enabled && value <= selected,
-                  onTap: enabled && value <= remaining
-                      ? () => onTap(value)
-                      : null,
-                ),
-            ],
-          ),
-      ],
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Column(
+        spacing: 8,
+        children: [
+          for (final row in _rows)
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 8,
+              children: [
+                for (final value in row)
+                  BallButton(
+                    width: ballSize,
+                    value: value,
+                    selected: enabled && value <= selected,
+                    onTap: enabled && value <= remaining
+                        ? () => onTap(value)
+                        : null,
+                  ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }
@@ -264,7 +270,7 @@ class _FoulSelector extends StatelessWidget {
     ];
     return SizedBox(
       key: const ValueKey('foul-selector'),
-      width: 360,
+      width: context.textScaleLerp(from: 360, to: 560),
       child: Row(
         spacing: 8,
         children: [
@@ -301,7 +307,7 @@ class _TurnSelector extends StatelessWidget {
 
     return SizedBox(
       key: const ValueKey('turn selector'),
-      width: 240,
+      width: context.textScaleLerp(from: 240, to: 360),
       child: Row(
         spacing: 8,
         children: [
