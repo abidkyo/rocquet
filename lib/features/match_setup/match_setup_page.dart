@@ -95,7 +95,7 @@ class _MatchSetupView extends StatelessWidget {
             child: ConstrainedBox(
               key: const ValueKey('setup-content'),
               constraints: const BoxConstraints(
-                maxWidth: LayoutBreakpoints.contentMax,
+                maxWidth: LayoutBreakpoints.setupContentMax,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

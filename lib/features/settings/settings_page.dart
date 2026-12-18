@@ -56,7 +56,7 @@ class SettingsPage extends StatelessWidget {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(
-            maxWidth: LayoutBreakpoints.contentMax,
+            maxWidth: LayoutBreakpoints.homeContentMax,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

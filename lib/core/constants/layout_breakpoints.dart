@@ -8,6 +8,9 @@ class LayoutBreakpoints {
   /// Below this width, wide side-by-side layouts stack vertically.
   static const double wide = 800;
 
-  /// Maximum width for page content on large screens.
-  static const double contentMax = 1200;
+  /// Maximum width for home page content on large screens.
+  static const double homeContentMax = 1200;
+
+  /// Maximum width for setup page content on large screens.
+  static const double setupContentMax = 1500;
 }

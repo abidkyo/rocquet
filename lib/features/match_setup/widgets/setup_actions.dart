@@ -26,7 +26,7 @@ class SetupActions extends StatelessWidget {
           heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(
-              maxWidth: LayoutBreakpoints.contentMax,
+              maxWidth: LayoutBreakpoints.setupContentMax,
             ),
             child: OverflowBar(
               alignment: MainAxisAlignment.end,

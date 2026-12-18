@@ -436,7 +436,7 @@ void main() {
         find.byKey(const ValueKey('setup-content')),
       );
 
-      expect(size.width, LayoutBreakpoints.contentMax);
+      expect(size.width, LayoutBreakpoints.setupContentMax);
     });
 
     testWidgets('iPhone SE width does not overflow', (tester) async {
