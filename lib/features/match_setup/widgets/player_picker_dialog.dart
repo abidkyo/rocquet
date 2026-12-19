@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/domain/models/player.dart';
+import 'package:rocquet/shared/widgets/app_snack_bar.dart';
 import 'package:rocquet/shared/widgets/empty_state.dart';
+import 'package:uuid/uuid.dart';
 
 /// Dialog for picking an existing player or creating one from the search.
 ///
@@ -18,8 +20,10 @@ class PlayerPickerDialog extends StatefulWidget {
   /// The known players to choose from.
   final List<Player> players;
 
-  /// Creates and returns a player from the query.
-  final Future<Player> Function(String name) onCreatePlayer;
+  /// Saves a player and returns the stored player.
+  ///
+  /// May return an existing player with the same name.
+  final Future<Player> Function(Player player) onCreatePlayer;
 
   @override
   State<PlayerPickerDialog> createState() => _PlayerPickerDialogState();
@@ -53,23 +57,39 @@ class _PlayerPickerDialogState extends State<PlayerPickerDialog> {
     );
   }
 
-  Future<void> _create() async {
-    final name = _query;
-    if (name.isEmpty || _isCreating) return;
+  /// Normalizes a player name by removing control characters and extra space.
+  String _normalizePlayerName(String name) {
+    return name
+        .replaceAll(RegExp(r'[\x00-\x1F\x7F]'), '') // control characters
+        .trim()
+        .replaceAll(RegExp(r'\s+'), ' '); // extra space
+  }
 
+  Future<void> _create() async {
+    if (_isCreating) return;
     setState(() => _isCreating = true);
-    try {
-      final player = await widget.onCreatePlayer(name);
-      if (!mounted) return;
-      Navigator.of(context).pop(player);
-    } on Object catch (error) {
-      debugPrint('Failed to add player: $error');
-      if (!mounted) return;
+
+    final name = _normalizePlayerName(_query);
+
+    if (name.isEmpty || name.length > 80) {
       setState(() {
         _isCreating = false;
-        _errorMessage = 'Could not add player.';
+        _errorMessage = 'Please enter a valid player name.';
       });
+      return;
     }
+
+    var player = Player(id: const Uuid().v7(), name: name);
+
+    try {
+      player = await widget.onCreatePlayer(player);
+    } on Object catch (error) {
+      debugPrint('Failed to save player: $error');
+      showAppSnackBar('Failed to save player.');
+    }
+
+    if (!mounted) return;
+    Navigator.of(context).pop(player);
   }
 
   Future<void> _submit() async {

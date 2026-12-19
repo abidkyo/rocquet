@@ -4,6 +4,7 @@ import 'package:rocquet/app.dart';
 import 'package:rocquet/core/constants/app_constants.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
 import 'package:rocquet/core/constants/match_defaults.dart';
+import 'package:rocquet/data/repositories/player_repository.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
 import 'package:rocquet/domain/enums/match_mode.dart';
 import 'package:rocquet/domain/models/player.dart';
@@ -36,11 +37,13 @@ void _setTextScale(WidgetTester tester, double scale) {
 Future<void> _pumpSetupPage(
   WidgetTester tester, {
   Size size = const Size(800, 1200),
+  PlayerRepository? playerRepository,
 }) async {
   _setSize(tester, size);
   await tester.pumpWidget(
     AppProviders(
-      playerRepository: FakePlayerRepository(players: fakePlayers()),
+      playerRepository:
+          playerRepository ?? FakePlayerRepository(players: fakePlayers()),
       matchRepository: FakeMatchRepository(),
       child: MaterialApp(
         scaffoldMessengerKey: AppConstants.scaffoldMessengerKey,
@@ -334,6 +337,28 @@ void main() {
 
       expect(find.byType(PlayerPickerDialog), findsNothing);
       expect(find.text('New Player'), findsOneWidget);
+    });
+
+    testWidgets('fills the slot and shows a snackbar when saving fails', (
+      tester,
+    ) async {
+      final repository = FakePlayerRepository(players: fakePlayers())
+        ..failAdds = 1;
+      await _pumpSetupPage(tester, playerRepository: repository);
+
+      await tester.tap(_slot(0, 0));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('player-search')),
+        'New Player',
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add "New Player"'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PlayerPickerDialog), findsNothing);
+      expect(find.text('New Player'), findsOneWidget);
+      expect(find.text('Failed to save player.'), findsOneWidget);
     });
 
     testWidgets('cancelling the picker leaves the slot empty', (

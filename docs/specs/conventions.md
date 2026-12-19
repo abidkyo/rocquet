@@ -43,7 +43,8 @@ Never throw in release paths. Tests verify asserts, not release returns.
 
 - Use `showAppSnackBar` for one-off messages; it needs no context.
 - It shows the close icon only when no action is supplied.
-- Dialog failures stay inline; a snackbar behind a modal barrier is invisible.
+- Validation failures stay inline in dialogs; failures that close a dialog may
+  use a snackbar.
 - Tests that assert a snackbar must attach the app-level messenger key to their
   `MaterialApp`.
 

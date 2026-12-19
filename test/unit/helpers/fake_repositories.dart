@@ -90,6 +90,9 @@ class FakePlayerRepository implements PlayerRepository {
 
   final List<Player> _players;
 
+  /// Number of upcoming [add] calls that should fail.
+  int failAdds = 0;
+
   @override
   Future<void> load() async {}
 
@@ -105,19 +108,18 @@ class FakePlayerRepository implements PlayerRepository {
   }
 
   @override
-  Future<Player> add(String name) async {
-    final trimmed = name.trim();
-    if (trimmed.isEmpty) {
-      throw ArgumentError.value(name, 'name', 'Player name must not be empty');
+  Future<Player> add(Player player) async {
+    if (failAdds > 0) {
+      failAdds--;
+      throw StateError('add failed');
     }
 
-    for (final player in _players) {
-      if (player.name.toLowerCase() == trimmed.toLowerCase()) {
-        return player;
+    for (final existing in _players) {
+      if (existing.name.toLowerCase() == player.name.toLowerCase()) {
+        return existing;
       }
     }
 
-    final player = Player(id: 'fake-${_players.length}', name: trimmed);
     _players.add(player);
 
     return player;

@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:rocquet/data/local/app_database.dart';
 import 'package:rocquet/data/local/player_codec.dart';
 import 'package:rocquet/domain/models/player.dart';
-import 'package:uuid/uuid.dart';
 
 /// Provides access to the list of known players.
 class PlayerRepository {
@@ -43,38 +42,30 @@ class PlayerRepository {
     return List.unmodifiable(sorted);
   }
 
-  /// Adds a player, or returns the existing one with the same name.
+  /// Adds [player], or returns the existing one with the same name.
   ///
-  /// Matching is case-insensitive after normalizing.
-  /// Throws an [ArgumentError] for an invalid name.
-  Future<Player> add(String name) async {
-    final normalized = _normalizePlayerName(name);
-    if (normalized.isEmpty && normalized.length <= 80) {
-      throw ArgumentError.value(name, 'name', 'Invalid player name.');
-    }
-
-    for (final player in _players) {
-      if (player.name.toLowerCase() == normalized.toLowerCase()) {
-        return player;
+  /// Matching is case-insensitive.
+  Future<Player> add(Player player) async {
+    for (final existing in _players) {
+      if (existing.name.toLowerCase() == player.name.toLowerCase()) {
+        return existing;
       }
     }
-
-    final newPlayer = Player(id: const Uuid().v7(), name: normalized);
 
     await _database
         .into(_database.players)
         .insert(
           PlayersCompanion.insert(
-            id: newPlayer.id,
-            name: newPlayer.name,
-            playerJson: PlayerCodec.encode(newPlayer),
+            id: player.id,
+            name: player.name,
+            playerJson: PlayerCodec.encode(player),
             createdAt: clock.now().toUtc(),
           ),
         );
 
-    _players.add(newPlayer);
+    _players.add(player);
 
-    return newPlayer;
+    return player;
   }
 
   /// Removes the player with [id], if present.
@@ -85,12 +76,5 @@ class PlayerRepository {
         .go();
 
     _players.removeWhere((player) => player.id == id);
-  }
-
-  String _normalizePlayerName(String name) {
-    return name
-        .replaceAll(RegExp(r'[\x00-\x1F\x7F]'), '') // control characters
-        .trim()
-        .replaceAll(RegExp(r'\s+'), ' '); // extra space
   }
 }

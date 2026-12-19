@@ -2,12 +2,15 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rocquet/core/constants/app_constants.dart';
 import 'package:rocquet/domain/models/player.dart';
 import 'package:rocquet/features/match_setup/widgets/player_picker_dialog.dart';
 
 // ---------------------------------------------------------------------------
 
 const ValueKey<String> _searchKey = ValueKey('player-search');
+final String _tooLongName = 'a' * 81;
+final String _maxName = 'a' * 80;
 
 // ---------------------------------------------------------------------------
 
@@ -132,12 +135,12 @@ void main() {
       tester,
     ) async {
       Player? result;
-      String? createdName;
+      Player? created;
       await _open(
         tester,
-        onCreatePlayer: (name) async {
-          createdName = name;
-          return Player(id: 'new', name: name);
+        onCreatePlayer: (player) async {
+          created = player;
+          return player;
         },
         onResult: (player) => result = player,
       );
@@ -147,12 +150,34 @@ void main() {
       await tester.tap(find.text('Add "New Player"'));
       await tester.pumpAndSettle();
 
-      expect(createdName, 'New Player');
+      expect(created?.name, 'New Player');
+      expect(created?.id, isNotEmpty);
+      expect(result?.id, created?.id);
       expect(result?.name, 'New Player');
       expect(find.byType(PlayerPickerDialog), findsNothing);
     });
 
-    testWidgets('shows an inline error and announces it', (tester) async {
+    testWidgets('normalizes the player before saving', (tester) async {
+      Player? created;
+      await _open(
+        tester,
+        onCreatePlayer: (player) async {
+          created = player;
+          return player;
+        },
+      );
+
+      await tester.enterText(find.byKey(_searchKey), 'New   Player');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add "New   Player"'));
+      await tester.pumpAndSettle();
+
+      expect(created?.name, 'New Player');
+    });
+
+    testWidgets('shows an inline error for an invalid name and announces it', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       await _showCreateError(tester);
 
@@ -161,12 +186,80 @@ void main() {
       );
 
       expect(find.byType(PlayerPickerDialog), findsOneWidget);
-      expect(find.text('Could not add player.'), findsOneWidget);
+      expect(find.text('Please enter a valid player name.'), findsOneWidget);
       expect(
         pickerError,
-        isSemantics(isLiveRegion: true, label: 'Could not add player.'),
+        isSemantics(
+          isLiveRegion: true,
+          label: 'Please enter a valid player name.',
+        ),
       );
       handle.dispose();
+    });
+
+    testWidgets('rejects a name that normalizes to empty', (tester) async {
+      await _open(tester);
+
+      await tester.enterText(find.byKey(_searchKey), '\u0000');
+      await tester.pumpAndSettle();
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PlayerPickerDialog), findsOneWidget);
+      expect(find.text('Please enter a valid player name.'), findsOneWidget);
+    });
+
+    testWidgets('accepts a name of exactly 80 characters', (tester) async {
+      Player? result;
+      await _open(tester, onResult: (player) => result = player);
+
+      await tester.enterText(find.byKey(_searchKey), _maxName);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add "$_maxName"'));
+      await tester.pumpAndSettle();
+
+      expect(result?.name, _maxName);
+    });
+
+    testWidgets('pops with the player and shows a snackbar when saving fails', (
+      tester,
+    ) async {
+      Player? result;
+      Player? attempted;
+      await _open(
+        tester,
+        onCreatePlayer: (player) async {
+          attempted = player;
+          throw Exception('create failed');
+        },
+        onResult: (player) => result = player,
+      );
+      await tester.enterText(find.byKey(_searchKey), 'New Player');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add "New Player"'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PlayerPickerDialog), findsNothing);
+      expect(result?.id, attempted?.id);
+      expect(result?.name, 'New Player');
+      expect(find.text('Failed to save player.'), findsOneWidget);
+    });
+
+    testWidgets('normalizes the returned name when saving fails', (
+      tester,
+    ) async {
+      Player? result;
+      await _open(
+        tester,
+        onCreatePlayer: (_) async => throw Exception('create failed'),
+        onResult: (player) => result = player,
+      );
+      await tester.enterText(find.byKey(_searchKey), 'New   Player');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add "New   Player"'));
+      await tester.pumpAndSettle();
+
+      expect(result?.name, 'New Player');
     });
 
     testWidgets('clears the inline error on the next keystroke', (
@@ -177,7 +270,7 @@ void main() {
       await tester.enterText(find.byKey(_searchKey), 'Another Player');
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not add player.'), findsNothing);
+      expect(find.text('Please enter a valid player name.'), findsNothing);
     });
 
     testWidgets('clears the inline error with the clear button', (
@@ -188,7 +281,7 @@ void main() {
       await tester.tap(find.byTooltip('Clear search'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Could not add player.'), findsNothing);
+      expect(find.text('Please enter a valid player name.'), findsNothing);
       expect(_searchField(tester).controller?.text, isEmpty);
     });
 
@@ -311,11 +404,12 @@ void main() {
 Future<void> _open(
   WidgetTester tester, {
   List<Player> players = _threePlayers,
-  Future<Player> Function(String name)? onCreatePlayer,
+  Future<Player> Function(Player player)? onCreatePlayer,
   ValueChanged<Player?>? onResult,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
+      scaffoldMessengerKey: AppConstants.scaffoldMessengerKey,
       home: Scaffold(
         body: Builder(
           builder: (context) => ElevatedButton(
@@ -346,18 +440,14 @@ TextField _searchField(WidgetTester tester) {
 }
 
 Future<void> _showCreateError(WidgetTester tester) async {
-  await _open(
-    tester,
-    onCreatePlayer: (_) async => throw Exception('create failed'),
-  );
-  await tester.enterText(find.byKey(_searchKey), 'New Player');
+  await _open(tester);
+  await tester.enterText(find.byKey(_searchKey), _tooLongName);
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Add "New Player"'));
+  await tester.tap(find.text('Add "$_tooLongName"'));
   await tester.pumpAndSettle();
 }
 
-Future<Player> _defaultCreate(String name) async =>
-    Player(id: 'new', name: name);
+Future<Player> _defaultCreate(Player player) async => player;
 
 const List<Player> _threePlayers = [
   Player(id: '1', name: 'John Smith'),

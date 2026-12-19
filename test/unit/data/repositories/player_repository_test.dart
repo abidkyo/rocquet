@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rocquet/data/local/app_database.dart';
 import 'package:rocquet/data/repositories/player_repository.dart';
+import 'package:rocquet/domain/models/player.dart';
 
 void main() {
   late AppDatabase database;
@@ -25,7 +26,7 @@ void main() {
   });
 
   test('adds and reloads a player', () async {
-    final player = await repository.add('  Joshua Filler  ');
+    final player = await repository.add(_player('Joshua Filler'));
 
     expect(player.name, 'Joshua Filler');
     expect(await repository.getAll(), [player]);
@@ -37,17 +38,17 @@ void main() {
   });
 
   test('reuses an existing name case-insensitively', () async {
-    final first = await repository.add('Joshua Filler');
-    final second = await repository.add('  joshua filler ');
+    final first = await repository.add(_player('Joshua Filler', id: 'first'));
+    final second = await repository.add(_player('joshua filler', id: 'second'));
 
     expect(second.id, first.id);
     expect(await repository.getAll(), hasLength(1));
   });
 
   test('sorts players by name', () async {
-    await repository.add('Zed');
-    await repository.add('alice');
-    await repository.add('Bob');
+    await repository.add(_player('Zed', id: 'zed'));
+    await repository.add(_player('alice', id: 'alice'));
+    await repository.add(_player('Bob', id: 'bob'));
 
     expect(
       (await repository.getAll()).map((player) => player.name),
@@ -63,16 +64,8 @@ void main() {
     );
   });
 
-  test('rejects a blank name', () async {
-    expect(
-      () => repository.add('   '),
-      throwsA(isA<ArgumentError>()),
-    );
-    expect(await repository.getAll(), isEmpty);
-  });
-
   test('deletes a player', () async {
-    final player = await repository.add('Joshua Filler');
+    final player = await repository.add(_player('Joshua Filler'));
 
     await repository.delete(player.id);
 
@@ -80,7 +73,7 @@ void main() {
   });
 
   test('skips malformed and unsupported rows', () async {
-    final valid = await repository.add('Valid');
+    final valid = await repository.add(_player('Valid', id: 'valid'));
     await database
         .into(database.players)
         .insert(
@@ -111,3 +104,5 @@ void main() {
     expect(await reloaded.getAll(), [valid]);
   });
 }
+
+Player _player(String name, {String id = 'p1'}) => Player(id: id, name: name);

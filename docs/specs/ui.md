@@ -57,6 +57,9 @@ fixed heights.
 - Duplicate players are allowed in the picker and rejected at start.
 - Known players come from the database, sorted by name; new players are saved on
   creation.
+- New player names are normalized and limited to 80 characters; invalid names
+  keep the picker open with an inline error. A failed save closes the picker,
+  selects the player, and shows a snackbar.
 - Switching game type resets straight-pool defaults (race target and break
   format).
 - Break format is hidden for straight pool; innings is shown only for straight
