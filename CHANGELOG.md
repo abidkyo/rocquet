@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 — 2026-12-19
+
+UI improvement and small fix.
+
+- Increase max font size to 200%.
+- Fix player picker failure block setup.
+
 ## 0.2.0 — 2026-11-29
 
 Rocquet rebrand.
