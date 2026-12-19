@@ -69,93 +69,100 @@ class _HomeShellState extends State<_HomeShell> {
       builder: (context, constraints) {
         final isWide = constraints.maxWidth >= LayoutBreakpoints.wide;
 
-        return Scaffold(
-          appBar: isWide
-              ? null
-              : AppBar(
-                  automaticallyImplyLeading: false,
-                  toolbarHeight: context.textScaleLerp(from: 64, to: 84),
-                  actions: [
-                    IconButton(
-                      onPressed: () => _openAbout(context),
-                      icon: const Icon(Icons.info_outline_rounded),
-                      tooltip: 'About Rocquet',
-                    ),
-                  ],
-                  actionsPadding: const EdgeInsets.only(right: 8),
-                  title: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 8,
-                    children: [
-                      AppLogo(size: context.textScaleLerp(from: 40, to: 48)),
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              AppConstants.appTitle,
-                              style: context.textTheme.appTitle.copyWith(
-                                color: context.colors.appTitle,
-                              ),
-                            ),
-                            Text(
-                              AppConstants.appSubtitle,
-                              style: context.textTheme.appSubtitle.copyWith(
-                                color: context.colors.appSubtitle,
-                              ),
-                            ),
-                          ],
-                        ),
+        return PopScope(
+          canPop: _selectedIndex == 0,
+          onPopInvokedWithResult: (didPop, _) {
+            if (didPop) return;
+            _selectTab(0);
+          },
+          child: Scaffold(
+            appBar: isWide
+                ? null
+                : AppBar(
+                    automaticallyImplyLeading: false,
+                    toolbarHeight: context.textScaleLerp(from: 64, to: 84),
+                    actions: [
+                      IconButton(
+                        onPressed: () => _openAbout(context),
+                        icon: const Icon(Icons.info_outline_rounded),
+                        tooltip: 'About Rocquet',
                       ),
                     ],
+                    actionsPadding: const EdgeInsets.only(right: 8),
+                    title: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 8,
+                      children: [
+                        AppLogo(size: context.textScaleLerp(from: 40, to: 48)),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppConstants.appTitle,
+                                style: context.textTheme.appTitle.copyWith(
+                                  color: context.colors.appTitle,
+                                ),
+                              ),
+                              Text(
+                                AppConstants.appSubtitle,
+                                style: context.textTheme.appSubtitle.copyWith(
+                                  color: context.colors.appSubtitle,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-          body: SafeArea(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (isWide)
-                  HomeSidebar(
+            body: SafeArea(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (isWide)
+                    HomeSidebar(
+                      selectedIndex: _selectedIndex,
+                      onDestinationSelected: _selectTab,
+                      onAbout: () => _openAbout(context),
+                    ),
+                  Expanded(
+                    child: switch (AppDestinations.values[_selectedIndex]) {
+                      .home => HomeContent(
+                        onNewMatch: () => _openNewMatch(context),
+                        onOpenMatch: (match) => _openMatch(context, match),
+                        onSeeAllMatches: () => _selectTab(
+                          AppDestinations.matches.index,
+                        ),
+                      ),
+                      .players => const EmptyState(
+                        icon: Icons.people_outline,
+                        title: 'Players',
+                        message: 'Player management is coming soon.',
+                      ),
+                      .matches => const MatchHistoryPage(),
+                      .settings => const SettingsPage(),
+                    },
+                  ),
+                ],
+              ),
+            ),
+            bottomNavigationBar: isWide
+                ? null
+                : NavigationBar(
                     selectedIndex: _selectedIndex,
                     onDestinationSelected: _selectTab,
-                    onAbout: () => _openAbout(context),
+                    destinations: [
+                      for (final d in AppDestinations.values)
+                        NavigationDestination(
+                          icon: Icon(d.icon),
+                          selectedIcon: Icon(d.selectedIcon),
+                          label: d.label,
+                        ),
+                    ],
                   ),
-                Expanded(
-                  child: switch (AppDestinations.values[_selectedIndex]) {
-                    .home => HomeContent(
-                      onNewMatch: () => _openNewMatch(context),
-                      onOpenMatch: (match) => _openMatch(context, match),
-                      onSeeAllMatches: () => _selectTab(
-                        AppDestinations.matches.index,
-                      ),
-                    ),
-                    .players => const EmptyState(
-                      icon: Icons.people_outline,
-                      title: 'Players',
-                      message: 'Player management is coming soon.',
-                    ),
-                    .matches => const MatchHistoryPage(),
-                    .settings => const SettingsPage(),
-                  },
-                ),
-              ],
-            ),
           ),
-          bottomNavigationBar: isWide
-              ? null
-              : NavigationBar(
-                  selectedIndex: _selectedIndex,
-                  onDestinationSelected: _selectTab,
-                  destinations: [
-                    for (final d in AppDestinations.values)
-                      NavigationDestination(
-                        icon: Icon(d.icon),
-                        selectedIcon: Icon(d.selectedIcon),
-                        label: d.label,
-                      ),
-                  ],
-                ),
         );
       },
     );
