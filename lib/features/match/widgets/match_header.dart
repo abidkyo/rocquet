@@ -15,7 +15,7 @@ class MatchHeader extends StatelessWidget {
   final MatchConfig config;
 
   String get _target {
-    final raceTo = 'Race to ${config.raceTo}';
+    final raceTo = ' – Race to ${config.raceTo}';
     if (config.gameType != GameType.straightPool) return raceTo;
     return '$raceTo / ${config.inningsLimit} innings';
   }
@@ -29,29 +29,14 @@ class MatchHeader extends StatelessWidget {
       spacing: 8,
       children: [
         Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                config.gameType.displayName,
-                style: context.textTheme.titleLarge?.copyWith(
-                  fontSize: isCompact ? 22 : 26,
-                  fontWeight: FontWeight.w700,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              Text(
-                _target,
-                style: context.textTheme.bodyLarge?.copyWith(
-                  fontSize: isCompact ? 16 : 20,
-                  fontWeight: FontWeight.w500,
-                  color: context.colors.onSurfaceVariant,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
+          child: Text(
+            config.gameType.displayName + _target,
+            style: context.textTheme.titleLarge?.copyWith(
+              fontSize: isCompact ? 22 : 26,
+              fontWeight: FontWeight.w700,
+            ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
         ),
         const MatchTimer(),

@@ -42,29 +42,28 @@ Widget _host({
 
 void main() {
   group('MatchHeader', () {
-    testWidgets('renders the full game name', (tester) async {
-      await tester.pumpWidget(_host(straightPool: true));
+    testWidgets(
+      'renders the game name, race target and innings for straight pool',
+      (tester) async {
+        await tester.pumpWidget(
+          _host(straightPool: true, raceTo: 150, inningsLimit: 50),
+        );
 
-      expect(find.text('Straight Pool'), findsOneWidget);
-    });
+        expect(
+          find.text('Straight Pool – Race to 150 / 50 innings'),
+          findsOneWidget,
+        );
+      },
+    );
 
-    testWidgets('renders the race target and innings for straight pool', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        _host(straightPool: true, raceTo: 150, inningsLimit: 50),
-      );
+    testWidgets(
+      'renders the game name and race target for non-straight-pool games',
+      (tester) async {
+        await tester.pumpWidget(_host(raceTo: 7));
 
-      expect(find.text('Race to 150 / 50 innings'), findsOneWidget);
-    });
-
-    testWidgets('renders only the race target for non-straight-pool games', (
-      tester,
-    ) async {
-      await tester.pumpWidget(_host(raceTo: 7));
-
-      expect(find.text('Race to 7'), findsOneWidget);
-    });
+        expect(find.text('8 Ball – Race to 7'), findsOneWidget);
+      },
+    );
 
     testWidgets('renders the timer', (tester) async {
       await tester.pumpWidget(_host());
