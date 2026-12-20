@@ -39,13 +39,13 @@ class _MatchSetupView extends StatelessWidget {
     int slotIndex,
   ) async {
     final repo = context.read<PlayerRepository>();
-    List<Player> players;
+    var players = List<Player>.empty();
+
     try {
       players = await repo.getAll();
     } on Object catch (error) {
       debugPrint('Failed to load players: $error');
       showAppSnackBar('Could not load players.');
-      return;
     }
     if (!context.mounted) return;
 
