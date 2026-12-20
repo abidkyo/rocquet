@@ -141,21 +141,16 @@ class _PlayerDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            player.name,
-            style: context.textTheme.headlineMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-              color: context.colors.playerName,
-            ),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
+      padding: const EdgeInsets.all(8),
+      child: Text(
+        player.name,
+        style: context.textTheme.headlineMedium?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: context.colors.playerName,
+        ),
+        textAlign: TextAlign.center,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }
@@ -169,9 +164,8 @@ class _EmptySlot extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.colors.primary;
 
-    return Wrap(
-      alignment: WrapAlignment.center,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       spacing: 8,
       children: [
         Icon(
@@ -179,9 +173,13 @@ class _EmptySlot extends StatelessWidget {
           size: context.textScaleLerp(from: 20, to: 36),
           color: color,
         ),
-        Text(
-          'Select player',
-          style: context.textTheme.headlineSmall?.copyWith(color: color),
+        Flexible(
+          child: Text(
+            'Select player',
+            style: context.textTheme.headlineSmall?.copyWith(color: color),
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
         ),
       ],
     );

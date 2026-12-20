@@ -252,20 +252,17 @@ class _FoulSelector extends StatelessWidget {
         label: Foul.none.displayName,
         selected: Foul.none == value,
         onPressed: () => onPressed(Foul.none),
-        verticalPadding: 16, // 40 px
       ),
       ChoiceButton(
         label: Foul.standard.displayName,
         selected: Foul.standard == value,
         onPressed: () => onPressed(Foul.standard),
-        verticalPadding: 16, // 40 px
       ),
       if (showBreakFoul)
         ChoiceButton(
           label: Foul.breakFoul.displayName,
           selected: Foul.breakFoul == value,
           onPressed: () => onPressed(Foul.breakFoul),
-          verticalPadding: 16, // 40 px
         ),
     ];
     return SizedBox(
@@ -295,13 +292,11 @@ class _TurnSelector extends StatelessWidget {
         label: 'Re-break',
         selected: keepsTurn,
         onPressed: () => onPressed(true),
-        verticalPadding: 16, // 40 px
       ),
       ChoiceButton(
         label: 'Continue',
         selected: !keepsTurn,
         onPressed: () => onPressed(false),
-        verticalPadding: 16, // 40 px
       ),
     ];
 

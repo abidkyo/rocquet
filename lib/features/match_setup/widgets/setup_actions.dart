@@ -12,7 +12,7 @@ class SetupActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const padding = EdgeInsets.all(16);
-    const minimumSize = Size(96, 56);
+    const minimumSize = Size(96, 48);
 
     return Container(
       decoration: BoxDecoration(

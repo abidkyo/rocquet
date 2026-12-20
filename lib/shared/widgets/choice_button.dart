@@ -7,7 +7,7 @@ class ChoiceButton extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onPressed,
-    this.verticalPadding = 20, // this make 48px button
+    this.verticalPadding = 16, // this make 40px button
     this.leading,
     super.key,
   });
