@@ -625,7 +625,7 @@ void main() {
       expect(find.byType(MatchPage), findsNothing);
       expect(find.text('open match'), findsNothing);
       expect(find.text('home'), findsOneWidget);
-      expect(repository.getPlaying().single.pausedAt, isNotNull);
+      expect(repository.getOngoing().single.pausedAt, isNotNull);
     });
 
     testWidgets('exit while playing does not confirm and pauses', (
@@ -644,7 +644,7 @@ void main() {
       expect(find.byType(ConfirmDialog), findsNothing);
       expect(find.byType(MatchPage), findsNothing);
       expect(find.text('home'), findsOneWidget);
-      expect(repository.getPlaying().single.pausedAt, isNotNull);
+      expect(repository.getOngoing().single.pausedAt, isNotNull);
     });
   });
 

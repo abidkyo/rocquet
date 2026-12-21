@@ -63,6 +63,8 @@ void _setTextScale(WidgetTester tester, double scale) {
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
+Match _createdMatch() => makeMatch().copyWith(id: 'created');
+
 Match _playingMatch() {
   return makeMatch().copyWith(
     id: 'playing',
@@ -258,7 +260,7 @@ void main() {
   });
 
   group('continue section', () {
-    testWidgets('is hidden when no match is playing', (tester) async {
+    testWidgets('is hidden when no match is unfinished', (tester) async {
       _setSize(tester, const Size(1200, 900));
       await tester.pumpWidget(
         _host(repository: FakeMatchRepository(matches: _finishedMatches(1))),
@@ -267,6 +269,18 @@ void main() {
       expect(find.text('Continue Matches'), findsNothing);
       expect(find.text('No matches in progress'), findsNothing);
       expect(find.byType(MatchCard), findsOneWidget);
+    });
+
+    testWidgets('shows created matches', (tester) async {
+      _setSize(tester, const Size(1200, 900));
+      await tester.pumpWidget(
+        _host(repository: FakeMatchRepository(matches: [_createdMatch()])),
+      );
+
+      expect(find.text('Continue Matches'), findsOneWidget);
+      expect(find.text('1 active'), findsOneWidget);
+      expect(find.text('Not started'), findsOneWidget);
+      expect(find.text('Continue'), findsOneWidget);
     });
   });
 

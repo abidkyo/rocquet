@@ -27,9 +27,9 @@ class FakeMatchRepository implements MatchRepository {
   Future<void> load() async {}
 
   @override
-  List<Match> getPlaying() {
+  List<Match> getOngoing() {
     final matches =
-        _matches.where((match) => match.status == MatchStatus.playing).toList()
+        _matches.where((match) => match.status != MatchStatus.finished).toList()
           ..sort((a, b) => _compareDescending(a.startedAt, b.startedAt));
 
     return List.unmodifiable(matches);

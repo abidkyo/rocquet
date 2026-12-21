@@ -11,8 +11,8 @@ class MatchListNotifier extends ChangeNotifier {
 
   final MatchRepository _repository;
 
-  /// Returns playing matches, most recently started first.
-  List<Match> getPlaying() => _repository.getPlaying();
+  /// Returns created and playing matches, most recently started first.
+  List<Match> getPlaying() => _repository.getOngoing();
 
   /// Returns finished matches, most recently ended first.
   List<Match> getFinished({int? limit}) =>

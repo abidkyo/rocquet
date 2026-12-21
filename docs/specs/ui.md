@@ -11,11 +11,12 @@ fixed heights.
 - A short header with the app name and slogan sits above a bottom navigation bar
   when compact or a sidebar when wide. Settings is a tab.
 - The hero “New Match” action opens setup in Singles mode.
-- “Continue Matches” lists in-progress matches and hides when empty.
+- “Continue Matches” lists created and playing matches and hides when empty.
 - “Recent Matches” shows the latest 10 finished matches; “See all” opens Match
   History.
 - Both lists refresh when a match is saved, finished, or discarded.
-- Cards show the match date; unstarted matches show “Not started”.
+- Cards show the match date; created matches show “Not started”. Ongoing
+  cards have a Continue action.
 - Players is a placeholder tab until its feature lands.
 - A fresh install shows empty states; there is no sample data.
 - If storage fails to load, one snackbar says changes will not be saved.
@@ -87,8 +88,9 @@ fixed heights.
   Discard/Setup/Home. Compact layouts use icon buttons and score straight pool
   through the side cards.
 - Finished matches show no straight-pool actions.
-- Home does not confirm: it saves and pauses the match, and opening it again
-  resumes it. Elapsed time excludes the pause.
+- Home does not confirm: it saves and pauses a playing match, and opening it
+  again resumes it. A created match reopens for breaker selection. Elapsed time
+  excludes the pause.
 - System back pops normally when the match is created or finished. While
   playing, it acts like Home: pause and return home.
 - Setup is hidden when a match was opened from Home (Continue), since there is

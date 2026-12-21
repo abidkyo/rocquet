@@ -21,15 +21,18 @@ void main() {
     winnerIndex: 0,
   );
 
-  test('delegates playing and finished queries', () {
+  Match createdMatch() => makeMatch().copyWith(id: 'created');
+
+  test('delegates unfinished and finished queries', () {
     final playing = playingMatch();
+    final created = createdMatch();
     final finished = finishedMatch();
     final notifier = MatchListNotifier(
-      FakeMatchRepository(matches: [playing, finished]),
+      FakeMatchRepository(matches: [playing, created, finished]),
     );
     addTearDown(notifier.dispose);
 
-    expect(notifier.getPlaying(), [playing]);
+    expect(notifier.getPlaying(), [playing, created]);
     expect(notifier.getFinished(), [finished]);
     expect(notifier.getFinished(limit: 0), isEmpty);
   });

@@ -81,7 +81,7 @@ class MatchCard extends StatelessWidget {
                     ),
                 ],
               ),
-              if (isPlaying) ...[
+              if (!isFinished) ...[
                 FilledButton.tonalIcon(
                   onPressed: onTap,
                   icon: Icon(

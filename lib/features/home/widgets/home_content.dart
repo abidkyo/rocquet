@@ -30,7 +30,7 @@ class HomeContent extends StatelessWidget {
     final padding = size.width < LayoutBreakpoints.compact ? 16.0 : 24.0;
 
     final matches = context.watch<MatchListNotifier>();
-    final playing = matches.getPlaying();
+    final ongoing = matches.getPlaying();
     final recent = matches.getFinished(limit: _maxRecentMatches);
 
     return SingleChildScrollView(
@@ -45,11 +45,11 @@ class HomeContent extends StatelessWidget {
             spacing: 32,
             children: [
               HomeHero(onNewMatch: onNewMatch),
-              if (playing.isNotEmpty)
+              if (ongoing.isNotEmpty)
                 _Section(
                   title: 'Continue Matches',
-                  trailing: '${playing.length} playing',
-                  child: MatchGrid(matches: playing, onTap: onOpenMatch),
+                  trailing: '${ongoing.length} active',
+                  child: MatchGrid(matches: ongoing, onTap: onOpenMatch),
                 ),
               _Section(
                 title: 'Recent Matches',

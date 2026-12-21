@@ -127,13 +127,23 @@ void main() {
   });
 
   group('created', () {
-    testWidgets('shows not started and no actions', (tester) async {
+    testWidgets('shows not started and continue', (tester) async {
       await tester.pumpWidget(_host(makeMatch()));
 
       expect(find.text('Not started'), findsOneWidget);
-      expect(find.text('Continue'), findsNothing);
+      expect(find.text('Continue'), findsOneWidget);
       expect(find.byIcon(Icons.emoji_events), findsNothing);
       expect(find.byIcon(Icons.delete_outline), findsNothing);
+    });
+
+    testWidgets('continue action fires onTap', (tester) async {
+      var calls = 0;
+      await tester.pumpWidget(_host(makeMatch(), onTap: () => calls++));
+
+      await tester.tap(find.text('Continue'));
+      await tester.pump();
+
+      expect(calls, 1);
     });
   });
 

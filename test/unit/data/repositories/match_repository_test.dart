@@ -67,7 +67,7 @@ void main() {
     test('loads no matches from an empty database', () async {
       await repository.load();
 
-      expect(repository.getPlaying(), isEmpty);
+      expect(repository.getOngoing(), isEmpty);
       expect(repository.getFinished(), isEmpty);
     });
 
@@ -103,42 +103,47 @@ void main() {
       final reloaded = MatchRepository(database);
       await reloaded.load();
 
-      expect(reloaded.getPlaying(), [valid]);
+      expect(reloaded.getOngoing(), [valid]);
     });
   });
 
   group('save', () {
-    test('stores a created match', () async {
-      await repository.save(makeMatch());
+    test('stores and reloads a created match', () async {
+      final match = makeMatch();
+      await repository.save(match);
 
       final rows = await database.select(database.matches).get();
 
       expect(rows.single.status, MatchStatus.created.name);
       expect(rows.single.startedAt, isNull);
       expect(rows.single.endedAt, isNull);
-      expect(repository.getPlaying(), isEmpty);
+      expect(repository.getOngoing(), [match]);
       expect(repository.getFinished(), isEmpty);
+
+      final reloaded = MatchRepository(database);
+      await reloaded.load();
+
+      expect(reloaded.getOngoing(), [match]);
     });
 
     test('updates a playing match back to created', () async {
       final match = _playingMatch('playing');
       await repository.save(match);
-
-      await repository.save(
-        match.copyWith(
-          status: MatchStatus.created,
-          startedAt: null,
-          endedAt: null,
-          pausedAt: null,
-          currentSideIndex: null,
-        ),
+      final created = match.copyWith(
+        status: MatchStatus.created,
+        startedAt: null,
+        endedAt: null,
+        pausedAt: null,
+        currentSideIndex: null,
       );
+
+      await repository.save(created);
       final row = await database.select(database.matches).getSingle();
 
       expect(row.status, MatchStatus.created.name);
       expect(row.startedAt, isNull);
       expect(row.endedAt, isNull);
-      expect(repository.getPlaying(), isEmpty);
+      expect(repository.getOngoing(), [created]);
     });
 
     test('stores and reloads a playing match', () async {
@@ -148,7 +153,7 @@ void main() {
       final reloaded = MatchRepository(database);
       await reloaded.load();
 
-      expect(reloaded.getPlaying(), [match]);
+      expect(reloaded.getOngoing(), [match]);
       expect(reloaded.getFinished(), isEmpty);
     });
 
@@ -163,7 +168,7 @@ void main() {
       await reloaded.load();
 
       expect(reloaded.getFinished(), [match]);
-      expect(reloaded.getPlaying(), isEmpty);
+      expect(reloaded.getOngoing(), isEmpty);
     });
 
     test('stores UTC JSON and matching column instants', () async {
@@ -193,7 +198,7 @@ void main() {
       final reloaded = MatchRepository(database);
       await reloaded.load();
 
-      final loaded = reloaded.getPlaying().single;
+      final loaded = reloaded.getOngoing().single;
       expect(loaded.totalPausedSeconds, 60);
       expect(loaded.pausedAt!.isUtc, isFalse);
       expect(loaded.pausedAt!.isAtSameMomentAs(match.pausedAt!), isTrue);
@@ -206,7 +211,7 @@ void main() {
       final reloaded = MatchRepository(database);
       await reloaded.load();
 
-      final loaded = reloaded.getPlaying().single;
+      final loaded = reloaded.getOngoing().single;
       expect(loaded.startedAt!.isUtc, isFalse);
       expect(loaded.startedAt!.isAtSameMomentAs(match.startedAt!), isTrue);
     });
@@ -223,12 +228,12 @@ void main() {
       final second = await database.select(database.matches).getSingle();
 
       expect(second.createdAt, first.createdAt);
-      expect(repository.getPlaying().single.sides.first.score, 7);
+      expect(repository.getOngoing().single.sides.first.score, 7);
     });
   });
 
   group('queries', () {
-    test('returns playing matches newest first', () async {
+    test('returns ongoing matches newest first', () async {
       await repository.save(_playingMatch('old', startedAt: _base));
       await repository.save(
         _playingMatch('new', startedAt: _base.add(const Duration(days: 2))),
@@ -236,10 +241,12 @@ void main() {
       await repository.save(
         _playingMatch('middle', startedAt: _base.add(const Duration(days: 1))),
       );
+      await repository.save(_finishedMatch('finished', _base));
+      await repository.save(makeMatch().copyWith(id: 'created'));
 
       expect(
-        repository.getPlaying().map((match) => match.id),
-        ['new', 'middle', 'old'],
+        repository.getOngoing().map((match) => match.id),
+        ['new', 'middle', 'old', 'created'],
       );
     });
 
@@ -291,16 +298,16 @@ void main() {
 
       await repository.delete(match.id);
 
-      expect(repository.getPlaying(), isEmpty);
+      expect(repository.getOngoing(), isEmpty);
       final reloaded = MatchRepository(database);
       await reloaded.load();
-      expect(reloaded.getPlaying(), isEmpty);
+      expect(reloaded.getOngoing(), isEmpty);
     });
 
     test('ignores an unknown id', () async {
       await repository.delete('missing');
 
-      expect(repository.getPlaying(), isEmpty);
+      expect(repository.getOngoing(), isEmpty);
     });
   });
 }
