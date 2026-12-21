@@ -342,9 +342,9 @@ class $MatchesTable extends Matches with TableInfo<$MatchesTable, MatchRow> {
   late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
     'started_at',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _endedAtMeta = const VerificationMeta(
     'endedAt',
@@ -418,8 +418,6 @@ class $MatchesTable extends Matches with TableInfo<$MatchesTable, MatchRow> {
         _startedAtMeta,
         startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
       );
-    } else if (isInserting) {
-      context.missing(_startedAtMeta);
     }
     if (data.containsKey('ended_at')) {
       context.handle(
@@ -463,7 +461,7 @@ class $MatchesTable extends Matches with TableInfo<$MatchesTable, MatchRow> {
       startedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}started_at'],
-      )!,
+      ),
       endedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}ended_at'],
@@ -488,14 +486,14 @@ class $MatchesTable extends Matches with TableInfo<$MatchesTable, MatchRow> {
 class MatchRow extends DataClass implements Insertable<MatchRow> {
   final String id;
   final String status;
-  final DateTime startedAt;
+  final DateTime? startedAt;
   final DateTime? endedAt;
   final String matchJson;
   final DateTime createdAt;
   const MatchRow({
     required this.id,
     required this.status,
-    required this.startedAt,
+    this.startedAt,
     this.endedAt,
     required this.matchJson,
     required this.createdAt,
@@ -505,7 +503,9 @@ class MatchRow extends DataClass implements Insertable<MatchRow> {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
     map['status'] = Variable<String>(status);
-    map['started_at'] = Variable<DateTime>(startedAt);
+    if (!nullToAbsent || startedAt != null) {
+      map['started_at'] = Variable<DateTime>(startedAt);
+    }
     if (!nullToAbsent || endedAt != null) {
       map['ended_at'] = Variable<DateTime>(endedAt);
     }
@@ -518,7 +518,9 @@ class MatchRow extends DataClass implements Insertable<MatchRow> {
     return MatchesCompanion(
       id: Value(id),
       status: Value(status),
-      startedAt: Value(startedAt),
+      startedAt: startedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(startedAt),
       endedAt: endedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(endedAt),
@@ -535,7 +537,7 @@ class MatchRow extends DataClass implements Insertable<MatchRow> {
     return MatchRow(
       id: serializer.fromJson<String>(json['id']),
       status: serializer.fromJson<String>(json['status']),
-      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      startedAt: serializer.fromJson<DateTime?>(json['startedAt']),
       endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
       matchJson: serializer.fromJson<String>(json['matchJson']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -547,7 +549,7 @@ class MatchRow extends DataClass implements Insertable<MatchRow> {
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
       'status': serializer.toJson<String>(status),
-      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'startedAt': serializer.toJson<DateTime?>(startedAt),
       'endedAt': serializer.toJson<DateTime?>(endedAt),
       'matchJson': serializer.toJson<String>(matchJson),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -557,14 +559,14 @@ class MatchRow extends DataClass implements Insertable<MatchRow> {
   MatchRow copyWith({
     String? id,
     String? status,
-    DateTime? startedAt,
+    Value<DateTime?> startedAt = const Value.absent(),
     Value<DateTime?> endedAt = const Value.absent(),
     String? matchJson,
     DateTime? createdAt,
   }) => MatchRow(
     id: id ?? this.id,
     status: status ?? this.status,
-    startedAt: startedAt ?? this.startedAt,
+    startedAt: startedAt.present ? startedAt.value : this.startedAt,
     endedAt: endedAt.present ? endedAt.value : this.endedAt,
     matchJson: matchJson ?? this.matchJson,
     createdAt: createdAt ?? this.createdAt,
@@ -611,7 +613,7 @@ class MatchRow extends DataClass implements Insertable<MatchRow> {
 class MatchesCompanion extends UpdateCompanion<MatchRow> {
   final Value<String> id;
   final Value<String> status;
-  final Value<DateTime> startedAt;
+  final Value<DateTime?> startedAt;
   final Value<DateTime?> endedAt;
   final Value<String> matchJson;
   final Value<DateTime> createdAt;
@@ -628,14 +630,13 @@ class MatchesCompanion extends UpdateCompanion<MatchRow> {
   MatchesCompanion.insert({
     required String id,
     required String status,
-    required DateTime startedAt,
+    this.startedAt = const Value.absent(),
     this.endedAt = const Value.absent(),
     required String matchJson,
     required DateTime createdAt,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        status = Value(status),
-       startedAt = Value(startedAt),
        matchJson = Value(matchJson),
        createdAt = Value(createdAt);
   static Insertable<MatchRow> custom({
@@ -661,7 +662,7 @@ class MatchesCompanion extends UpdateCompanion<MatchRow> {
   MatchesCompanion copyWith({
     Value<String>? id,
     Value<String>? status,
-    Value<DateTime>? startedAt,
+    Value<DateTime?>? startedAt,
     Value<DateTime?>? endedAt,
     Value<String>? matchJson,
     Value<DateTime>? createdAt,
@@ -919,7 +920,7 @@ typedef $$PlayersTableProcessedTableManager =
 typedef $$MatchesTableCreateCompanionBuilder = MatchesCompanion Function({
   required String id,
   required String status,
-  required DateTime startedAt,
+  Value<DateTime?> startedAt,
   Value<DateTime?> endedAt,
   required String matchJson,
   required DateTime createdAt,
@@ -928,7 +929,7 @@ typedef $$MatchesTableCreateCompanionBuilder = MatchesCompanion Function({
 typedef $$MatchesTableUpdateCompanionBuilder = MatchesCompanion Function({
   Value<String> id,
   Value<String> status,
-  Value<DateTime> startedAt,
+  Value<DateTime?> startedAt,
   Value<DateTime?> endedAt,
   Value<String> matchJson,
   Value<DateTime> createdAt,
@@ -1073,7 +1074,7 @@ class $$MatchesTableTableManager
               ({
                 Value<String> id = const Value.absent(),
                 Value<String> status = const Value.absent(),
-                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime?> startedAt = const Value.absent(),
                 Value<DateTime?> endedAt = const Value.absent(),
                 Value<String> matchJson = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -1091,7 +1092,7 @@ class $$MatchesTableTableManager
               ({
                 required String id,
                 required String status,
-                required DateTime startedAt,
+                Value<DateTime?> startedAt = const Value.absent(),
                 Value<DateTime?> endedAt = const Value.absent(),
                 required String matchJson,
                 required DateTime createdAt,

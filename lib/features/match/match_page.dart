@@ -53,7 +53,6 @@ class MatchPage extends StatelessWidget {
             repository: ctx.read<MatchRepository>(),
             onChanged: ctx.read<MatchListNotifier>().refresh,
             onError: showAppSnackBar,
-            saveInitial: isResuming,
           ),
           dispose: (_, persistence) => unawaited(persistence.dispose()),
         ),

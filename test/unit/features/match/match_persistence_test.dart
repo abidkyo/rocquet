@@ -27,28 +27,33 @@ void main() {
     );
   }
 
-  setUp(create);
+  setUp(() async {
+    create();
+    await Future<void>.delayed(Duration.zero);
+  });
 
   tearDown(() async {
     await persistence.dispose();
     notifier.dispose();
   });
 
-  test('does not save without changes', () async {
+  test('saves the created match on open', () async {
     await persistence.dispose();
 
-    expect(repository.saves, isEmpty);
+    expect(repository.saves, hasLength(1));
+    expect(repository.saves.single.status, MatchStatus.created);
+    expect(repository.saves.single.startedAt, isNull);
     expect(repository.deletes, isEmpty);
-    expect(changes, 0);
+    expect(changes, 1);
   });
 
   test('saves when play starts', () async {
     notifier.selectStartingSide(0);
     await persistence.dispose();
 
-    expect(repository.saves, hasLength(1));
-    expect(repository.saves.single.status, MatchStatus.playing);
-    expect(changes, 1);
+    expect(repository.saves, hasLength(2));
+    expect(repository.saves.last.status, MatchStatus.playing);
+    expect(changes, 2);
   });
 
   test('coalesces rapid changes into the final state', () async {
@@ -58,9 +63,9 @@ void main() {
       ..scoreRack(0);
     await persistence.dispose();
 
-    expect(repository.saves, hasLength(1));
-    expect(repository.saves.single.sides.first.score, 2);
-    expect(changes, 1);
+    expect(repository.saves, hasLength(2));
+    expect(repository.saves.last.sides.first.score, 2);
+    expect(changes, 2);
   });
 
   test('saves a finished match', () async {
@@ -71,28 +76,30 @@ void main() {
     await persistence.dispose();
 
     expect(repository.saves.last.status, MatchStatus.finished);
-    expect(changes, 1);
+    expect(changes, 2);
   });
 
-  test('deletes when the start is undone', () async {
+  test('keeps the created match when the start is undone', () async {
     notifier
       ..selectStartingSide(0)
       ..undo();
     await persistence.dispose();
 
-    expect(repository.deletes, ['match-1']);
-    expect(repository.saves, isEmpty);
-    expect(changes, 1);
+    expect(repository.deletes, isEmpty);
+    expect(repository.saves, hasLength(2));
+    expect(repository.saves.last.status, MatchStatus.created);
+    expect(repository.saves.last.startedAt, isNull);
+    expect(changes, 2);
   });
 
   test('discard deletes instead of saving queued changes', () async {
     notifier.selectStartingSide(0);
-
     await persistence.discard();
 
     expect(repository.deletes, ['match-1']);
-    expect(repository.saves, isEmpty);
-    expect(changes, 1);
+    expect(repository.saves, hasLength(1));
+    expect(repository.saves.single.status, MatchStatus.created);
+    expect(changes, 2);
   });
 
   test('discard blocks later saves', () async {
@@ -102,9 +109,10 @@ void main() {
     notifier.scoreRack(0);
     await persistence.dispose();
 
-    expect(repository.saves, isEmpty);
+    expect(repository.saves, hasLength(1));
+    expect(repository.saves.single.status, MatchStatus.created);
     expect(repository.deletes, ['match-1']);
-    expect(changes, 1);
+    expect(changes, 2);
   });
 
   test('retries a failed save before giving up', () async {
@@ -113,9 +121,10 @@ void main() {
     notifier.selectStartingSide(0);
     await persistence.dispose();
 
-    expect(repository.saves, hasLength(1));
+    expect(repository.saves, hasLength(2));
+    expect(repository.saves.last.status, MatchStatus.playing);
     expect(errors, isEmpty);
-    expect(changes, 1);
+    expect(changes, 2);
   });
 
   test('reports a save failure after all attempts', () async {
@@ -124,9 +133,10 @@ void main() {
     notifier.selectStartingSide(0);
     await persistence.dispose();
 
-    expect(repository.saves, isEmpty);
+    expect(repository.saves, hasLength(1));
+    expect(repository.saves.single.status, MatchStatus.created);
     expect(errors, ['Could not save match progress.']);
-    expect(changes, 0);
+    expect(changes, 1);
   });
 
   test('reports a discard failure', () async {
@@ -137,6 +147,6 @@ void main() {
 
     expect(repository.deletes, isEmpty);
     expect(errors, ['Could not discard match.']);
-    expect(changes, 0);
+    expect(changes, 1);
   });
 }

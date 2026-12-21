@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rocquet/data/local/app_database.dart';
@@ -79,7 +80,7 @@ void main() {
             MatchesCompanion.insert(
               id: 'bad-json',
               status: MatchStatus.playing.name,
-              startedAt: _base,
+              startedAt: Value(_base),
               matchJson: 'not json',
               createdAt: DateTime.utc(2026),
             ),
@@ -90,7 +91,7 @@ void main() {
             MatchesCompanion.insert(
               id: 'bad-version',
               status: MatchStatus.playing.name,
-              startedAt: _base,
+              startedAt: Value(_base),
               matchJson: jsonEncode(<String, Object?>{
                 'version': 2,
                 'match': {},
@@ -107,19 +108,37 @@ void main() {
   });
 
   group('save', () {
-    test('does not store a created match', () async {
+    test('stores a created match', () async {
       await repository.save(makeMatch());
 
       final rows = await database.select(database.matches).get();
 
-      expect(rows, isEmpty);
+      expect(rows.single.status, MatchStatus.created.name);
+      expect(rows.single.startedAt, isNull);
+      expect(rows.single.endedAt, isNull);
       expect(repository.getPlaying(), isEmpty);
+      expect(repository.getFinished(), isEmpty);
     });
 
-    test('requires a start time for a non-created match', () async {
-      final match = makeMatch().copyWith(status: MatchStatus.playing);
+    test('updates a playing match back to created', () async {
+      final match = _playingMatch('playing');
+      await repository.save(match);
 
-      expect(() => repository.save(match), throwsStateError);
+      await repository.save(
+        match.copyWith(
+          status: MatchStatus.created,
+          startedAt: null,
+          endedAt: null,
+          pausedAt: null,
+          currentSideIndex: null,
+        ),
+      );
+      final row = await database.select(database.matches).getSingle();
+
+      expect(row.status, MatchStatus.created.name);
+      expect(row.startedAt, isNull);
+      expect(row.endedAt, isNull);
+      expect(repository.getPlaying(), isEmpty);
     });
 
     test('stores and reloads a playing match', () async {
@@ -159,7 +178,7 @@ void main() {
 
       expect(decoded.startedAt!.isUtc, isTrue);
       expect(decoded.endedAt!.isUtc, isTrue);
-      expect(row.startedAt.isAtSameMomentAs(match.startedAt!), isTrue);
+      expect(row.startedAt!.isAtSameMomentAs(match.startedAt!), isTrue);
       expect(row.endedAt!.isAtSameMomentAs(match.endedAt!), isTrue);
     });
 

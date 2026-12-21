@@ -34,9 +34,10 @@ and shared never import features; domain is pure Dart.
 - Drift is the only local database. Players and matches are stored as versioned
   JSON snapshots plus columns for ordered reads. Malformed rows are skipped and
   logged.
-- All writes go through repositories. `MatchPersistence` saves match changes
-  after every notifier update. A match that is still created is not stored;
-  undoing back to created deletes the row. Failed saves retry, then report once.
+- All writes go through repositories. `MatchPersistence` stores the match when
+  it opens and after every notifier update, including while it is created;
+  undoing back to created keeps the created row. Discarding deletes the row.
+  Failed saves retry, then report once.
 - Repositories load once at startup and serve synchronous reads from memory.
 - Settings use `shared_preferences`; no other data does.
 - IDs use UUID v7.
@@ -46,4 +47,4 @@ and shared never import features; domain is pure Dart.
 ## Guardrails
 
 - No `ScoringRule` abstraction until a third rule set exists.
-- The database is pre-release; no migrations beyond schema version 1.
+- The database is pre-release; schema changes must migrate existing rows.

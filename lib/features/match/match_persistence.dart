@@ -8,6 +8,9 @@ import 'package:rocquet/features/match/match_notifier.dart';
 
 /// Keeps the stored match in sync with [MatchNotifier].
 ///
+/// The match is saved when this object is created and after every notifier
+/// update.
+///
 /// Changes are queued on one serial future tail, so a save and a following
 /// discard cannot race. [discard] marks the session first, which makes pending
 /// writes delete instead of save.
@@ -17,12 +20,12 @@ class MatchPersistence {
     required this.repository,
     required this.onChanged,
     required this.onError,
-    this.saveInitial = false,
     this.retryDelay = PersistenceDefaults.retryDelay,
     this.maxAttempts = PersistenceDefaults.maxAttempts,
   }) {
     notifier.addListener(_onMatchChanged);
-    if (saveInitial) _enqueueReconcile();
+    // Store an unchanged created match so it can be continued later.
+    _enqueueReconcile();
   }
 
   final MatchNotifier notifier;
@@ -30,10 +33,6 @@ class MatchPersistence {
   final VoidCallback onChanged;
   final void Function(String message) onError;
 
-  /// Whether to enqueue a write for the current state when created.
-  ///
-  /// Used when a paused match is resumed before this session is constructed.
-  final bool saveInitial;
   final Duration retryDelay;
   final int maxAttempts;
 
@@ -99,14 +98,14 @@ class MatchPersistence {
     return switch (notifier.match.status) {
       MatchStatus.finished => 'Could not save match.',
       MatchStatus.playing => 'Could not save match progress.',
-      MatchStatus.created => 'Could not update match history.',
+      MatchStatus.created => 'Could not save match progress.',
     };
   }
 
   /// Brings storage in line with the current match state.
   Future<void> _reconcile() async {
     final match = notifier.match;
-    if (_isDiscarded || match.status == MatchStatus.created) {
+    if (_isDiscarded) {
       await repository.delete(match.id);
       return;
     }

@@ -66,17 +66,8 @@ class MatchRepository {
   }
 
   /// Inserts or updates [match] as the current snapshot.
-  ///
-  /// Created matches are not stored. A playing or finished match must have a
-  /// start time.
   Future<void> save(Match match) async {
-    if (match.status == MatchStatus.created) return;
-
     final startedAt = match.startedAt;
-    if (startedAt == null) {
-      throw StateError('A playing or finished match needs a start time.');
-    }
-
     final endedAt = match.endedAt;
     final matchJson = MatchCodec.encode(match);
 
@@ -86,7 +77,7 @@ class MatchRepository {
           MatchesCompanion.insert(
             id: match.id,
             status: match.status.name,
-            startedAt: startedAt.toUtc(),
+            startedAt: Value(startedAt?.toUtc()),
             endedAt: Value(endedAt?.toUtc()),
             matchJson: matchJson,
             createdAt: clock.now().toUtc(),
@@ -94,7 +85,7 @@ class MatchRepository {
           onConflict: DoUpdate(
             (old) => MatchesCompanion(
               status: Value(match.status.name),
-              startedAt: Value(startedAt.toUtc()),
+              startedAt: Value(startedAt?.toUtc()),
               endedAt: Value(endedAt?.toUtc()),
               matchJson: Value(matchJson),
             ),
