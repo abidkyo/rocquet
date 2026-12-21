@@ -69,18 +69,14 @@ class _MatchView extends StatelessWidget {
   const new();
 
   Future<void> _discardMatch(BuildContext context) async {
-    final status = context.read<MatchNotifier>().match.status;
-
-    if (status != MatchStatus.created) {
-      final leave = await showConfirmDialog(
-        context,
-        title: 'Discard match?',
-        message: 'This match will be discarded and will not be saved.',
-        confirmLabel: 'Discard',
-        destructive: true,
-      );
-      if (!leave || !context.mounted) return;
-    }
+    final leave = await showConfirmDialog(
+      context,
+      title: 'Discard match?',
+      message: 'This match will be discarded and will not be saved.',
+      confirmLabel: 'Discard',
+      destructive: true,
+    );
+    if (!leave || !context.mounted) return;
 
     unawaited(context.read<MatchPersistence>().discard());
     Navigator.of(context).popUntil((route) => route.isFirst);
@@ -89,7 +85,7 @@ class _MatchView extends StatelessWidget {
   Future<void> _editSetup(BuildContext context) async {
     final status = context.read<MatchNotifier>().match.status;
 
-    if (status == MatchStatus.playing) {
+    if (status != MatchStatus.finished) {
       final leave = await showConfirmDialog(
         context,
         title: 'Back to setup?',
@@ -100,9 +96,8 @@ class _MatchView extends StatelessWidget {
         destructive: true,
       );
       if (!leave || !context.mounted) return;
+      unawaited(context.read<MatchPersistence>().discard());
     }
-
-    unawaited(context.read<MatchPersistence>().discard());
     Navigator.of(context).pop();
   }
 
