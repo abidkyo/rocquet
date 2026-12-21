@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:rocquet/data/local/app_database.steps.dart';
 
 part 'app_database.g.dart';
 
@@ -64,10 +65,10 @@ class AppDatabase extends _$AppDatabase {
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    onUpgrade: (m, from, to) async {
-      if (from < 2) {
-        await m.alterTable(TableMigration(matches));
-      }
-    },
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.alterTable(TableMigration(schema.matches));
+      },
+    ),
   );
 }
