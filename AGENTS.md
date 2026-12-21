@@ -60,6 +60,8 @@ Maintain compatibility with Android, iOS, Linux, macOS, and Windows.
 - Handle empty states inside the screen displaying them.
 - Domain models use Freezed classic classes; after changing one, run
   `dart run build_runner build`. Never edit `*.freezed.dart` by hand.
+- After changing the database schema, run `dart run drift_dev make-migrations`
+  to generate the new schema snapshot and migration test.
 - Avoid unnecessary abstractions and dependencies.
 - No new dependencies without asking.
 
