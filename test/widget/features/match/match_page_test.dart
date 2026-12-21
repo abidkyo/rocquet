@@ -453,27 +453,6 @@ void main() {
     });
   });
 
-  group('setup action', () {
-    testWidgets('shown by default', (tester) async {
-      await _pump(tester, _playingMatch());
-
-      expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
-    });
-
-    testWidgets('hidden when not a new match', (tester) async {
-      await _pump(
-        tester,
-        _playingMatch().copyWith(
-          pausedAt: clock.now().subtract(const Duration(minutes: 5)),
-        ),
-      );
-
-      expect(find.byIcon(Icons.tune_rounded), findsNothing);
-      expect(find.byIcon(Icons.delete_rounded), findsOneWidget);
-      expect(find.byIcon(Icons.home_rounded), findsOneWidget);
-    });
-  });
-
   group('pause and resume', () {
     testWidgets('resumes and persists a paused match', (tester) async {
       final repository = FakeMatchRepository();

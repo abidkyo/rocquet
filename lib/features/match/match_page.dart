@@ -60,15 +60,13 @@ class MatchPage extends StatelessWidget {
           create: (ctx) => MatchTimerNotifier(ctx.read<MatchNotifier>()),
         ),
       ],
-      child: _MatchView(showSetupButton: !isResuming),
+      child: const _MatchView(),
     );
   }
 }
 
 class _MatchView extends StatelessWidget {
-  const new({required this.showSetupButton});
-
-  final bool showSetupButton;
+  const new();
 
   Future<void> _discardMatch(BuildContext context) async {
     final status = context.read<MatchNotifier>().match.status;
@@ -185,7 +183,7 @@ class _MatchView extends StatelessWidget {
                 ),
               NavigationButtons(
                 onDiscard: () => _discardMatch(context),
-                onEdit: showSetupButton ? () => _editSetup(context) : null,
+                onEdit: () => _editSetup(context),
                 onExit: () => _exitToHome(context),
               ),
             ],
