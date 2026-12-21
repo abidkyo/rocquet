@@ -5,8 +5,11 @@ import 'package:rocquet/core/constants/app_constants.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
 import 'package:rocquet/core/constants/match_defaults.dart';
 import 'package:rocquet/data/repositories/player_repository.dart';
+import 'package:rocquet/domain/enums/break_format.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
 import 'package:rocquet/domain/enums/match_mode.dart';
+import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/domain/models/match_side.dart';
 import 'package:rocquet/domain/models/player.dart';
 import 'package:rocquet/features/match/match_page.dart';
 import 'package:rocquet/features/match_setup/match_setup_page.dart';
@@ -19,6 +22,7 @@ import 'package:rocquet/features/match_setup/widgets/player_picker_dialog.dart';
 import 'package:rocquet/features/match_setup/widgets/setup_actions.dart';
 import 'package:rocquet/shared/widgets/choice_button.dart';
 
+import '../../../unit/helpers/factories.dart';
 import '../../../unit/helpers/fake_repositories.dart';
 
 // ---------------------------------------------------------------------------
@@ -38,6 +42,7 @@ Future<void> _pumpSetupPage(
   WidgetTester tester, {
   Size size = const Size(800, 1200),
   PlayerRepository? playerRepository,
+  Match? match,
 }) async {
   _setSize(tester, size);
   await tester.pumpWidget(
@@ -47,7 +52,7 @@ Future<void> _pumpSetupPage(
       matchRepository: FakeMatchRepository(),
       child: MaterialApp(
         scaffoldMessengerKey: AppConstants.scaffoldMessengerKey,
-        home: const MatchSetupPage(),
+        home: MatchSetupPage(match: match),
       ),
     ),
   );
@@ -108,6 +113,15 @@ Future<void> _pickPlayer(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+ChoiceButton _choiceButton(WidgetTester tester, String label) {
+  return tester.widget<ChoiceButton>(
+    find.ancestor(
+      of: find.text(label),
+      matching: find.byType(ChoiceButton),
+    ),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -438,6 +452,63 @@ void main() {
 
       expect(find.byType(MatchPage), findsOneWidget);
       expect(find.byType(MatchSetupPage), findsNothing);
+    });
+  });
+
+  group('editing a match', () {
+    testWidgets('prefills settings and players from the match', (tester) async {
+      final players = fakePlayers();
+      final match = makeMatch(
+        config: makeConfig(
+          gameType: GameType.nineBall,
+          breakFormat: BreakFormat.winnerBreak,
+          raceTo: 7,
+        ),
+        sides: [
+          MatchSide(players: [players.first]),
+          MatchSide(players: [players.last]),
+        ],
+      );
+
+      await _pumpSetupPage(tester, match: match);
+
+      expect(find.text(players.first.name), findsOneWidget);
+      expect(find.text(players.last.name), findsOneWidget);
+      expect(_choiceButton(tester, 'Singles').selected, isTrue);
+      expect(_choiceButton(tester, '9 Ball').selected, isTrue);
+      expect(_choiceButton(tester, 'Winner Break').selected, isTrue);
+      expect(
+        find.descendant(
+          of: find.byType(NumberStepper),
+          matching: find.text('7'),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('starts a new match with the prefilled setup', (
+      tester,
+    ) async {
+      final players = fakePlayers();
+      final match = makeMatch(
+        config: makeConfig(raceTo: 7),
+        sides: [
+          MatchSide(players: [players.first]),
+          MatchSide(players: [players.last]),
+        ],
+      );
+
+      await _pumpSetupPage(tester, match: match);
+      await tester.tap(find.text('Start Match'));
+      await tester.pumpAndSettle();
+
+      final created = tester.widget<MatchPage>(find.byType(MatchPage)).match;
+      expect(created.id, isNot(match.id));
+      expect(created.config, match.config);
+      expect(
+        created.sides.map((side) => side.players).toList(),
+        match.sides.map((side) => side.players).toList(),
+      );
     });
   });
 

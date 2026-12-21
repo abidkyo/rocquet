@@ -23,6 +23,7 @@ import 'package:rocquet/features/match/widgets/sp_buttons.dart';
 import 'package:rocquet/features/match/widgets/straight_pool_stats.dart';
 import 'package:rocquet/features/match/widgets/undo_redo_buttons.dart';
 import 'package:rocquet/features/match/widgets/winner_celebration.dart';
+import 'package:rocquet/features/match_setup/match_setup_page.dart';
 import 'package:rocquet/shared/widgets/app_snack_bar.dart';
 import 'package:rocquet/shared/widgets/confirm_dialog.dart';
 
@@ -83,14 +84,15 @@ class _MatchView extends StatelessWidget {
   }
 
   Future<void> _editSetup(BuildContext context) async {
-    final status = context.read<MatchNotifier>().match.status;
+    final match = context.read<MatchNotifier>().match;
+    final status = match.status;
 
     if (status != MatchStatus.finished) {
       final leave = await showConfirmDialog(
         context,
-        title: 'Back to setup?',
+        title: 'Go to setup?',
         message:
-            'Returning to setup will discard this match. '
+            'Going to setup will discard this match. '
             'You can then change the match settings.',
         confirmLabel: 'Discard',
         destructive: true,
@@ -98,7 +100,11 @@ class _MatchView extends StatelessWidget {
       if (!leave || !context.mounted) return;
       unawaited(context.read<MatchPersistence>().discard());
     }
-    Navigator.of(context).pop();
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(
+        builder: (_) => MatchSetupPage(match: match),
+      ),
+    );
   }
 
   void _exitToHome(BuildContext context) {

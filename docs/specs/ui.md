@@ -52,8 +52,9 @@ fixed heights.
 
 - A single scrolling panel with an in-page header, one setup card, and pinned
   bottom actions.
-- Setup opens in Singles; mode is selectable. Changing mode keeps players in
-  slots that still exist.
+- Setup opens in Singles with defaults, or prefilled with the match's settings
+  and players when editing from a match. Mode is selectable. Changing mode
+  keeps players in slots that still exist.
 - Player slots show player or team labels and open the player picker on tap.
 - Duplicate players are allowed in the picker and rejected at start.
 - Known players come from the database, sorted by name; new players are saved on
@@ -93,13 +94,11 @@ fixed heights.
   excludes the pause.
 - System back pops normally when the match is created or finished. While
   playing, it acts like Home: pause and return home.
-- Setup is hidden when a match was opened from Home (Continue), since there is
-  no setup route to return to.
-- Setup confirms while playing, returns to setup, and discards the match.
-  Created matches skip the confirmation.
-- Discard confirms while playing, returns home, and deletes the match. Created
-  matches skip the confirmation. A failed delete does not block navigation and
-  shows a snackbar.
+- Setup is always available and opens setup prefilled from the match, replacing
+  the match in the navigation stack. Unless the match is finished, setup
+  confirms and discards it first; finished matches are kept.
+- Discard always confirms, returns home, and deletes the match. A failed delete
+  does not block navigation and shows a snackbar.
 - The target-reached prompt ignores barrier taps so an outside tap cannot choose
   End.
 - A target reached on a kept turn asks whether to continue; ending applies the

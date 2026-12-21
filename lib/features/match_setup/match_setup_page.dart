@@ -5,6 +5,7 @@ import 'package:rocquet/core/constants/match_limits.dart';
 import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/data/repositories/player_repository.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
+import 'package:rocquet/domain/models/match.dart';
 import 'package:rocquet/domain/models/player.dart';
 import 'package:rocquet/features/match/match_page.dart';
 import 'package:rocquet/features/match_setup/match_setup_notifier.dart';
@@ -18,13 +19,18 @@ import 'package:rocquet/features/match_setup/widgets/setup_actions.dart';
 import 'package:rocquet/shared/widgets/app_snack_bar.dart';
 
 /// Setup page. Lets the user pick players and match settings.
+///
+/// When [match] is provided, the setup starts with that match's settings and
+/// players.
 class MatchSetupPage extends StatelessWidget {
-  const new({super.key});
+  const new({this.match, super.key});
+
+  final Match? match;
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => MatchSetupNotifier(),
+      create: (_) => MatchSetupNotifier(match: match),
       child: const _MatchSetupView(),
     );
   }
@@ -75,7 +81,7 @@ class _MatchSetupView extends StatelessWidget {
     }
 
     final match = notifier.buildMatch();
-    Navigator.of(context).push(
+    Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => MatchPage(match: match),
       ),

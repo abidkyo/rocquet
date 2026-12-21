@@ -16,6 +16,7 @@ import 'package:rocquet/features/match/widgets/side_card.dart';
 import 'package:rocquet/features/match/widgets/sp_buttons.dart';
 import 'package:rocquet/features/match/widgets/sp_scoring_dialog.dart';
 import 'package:rocquet/features/match/widgets/straight_pool_stats.dart';
+import 'package:rocquet/features/match_setup/match_setup_page.dart';
 import 'package:rocquet/shared/widgets/confirm_dialog.dart';
 
 import '../../../unit/helpers/factories.dart';
@@ -471,54 +472,16 @@ void main() {
   });
 
   group('leaving', () {
-    testWidgets('edit setup from created pops without a dialog', (
+    testWidgets('edit setup from created confirms and opens setup', (
       tester,
     ) async {
-      await _pumpStackedMatchPage(tester, makeMatch());
+      final repository = FakeMatchRepository();
+      final match = makeMatch();
+      await _pumpStackedMatchPage(tester, match, repository: repository);
 
       await tester.tap(find.byIcon(Icons.tune_rounded));
       await tester.pumpAndSettle();
-
-      expect(find.byType(ConfirmDialog), findsNothing);
-      expect(find.byType(MatchPage), findsNothing);
-      expect(find.text('open match'), findsOneWidget);
-    });
-
-    testWidgets('exit from created pops to the first route', (tester) async {
-      await _pumpStackedMatchPage(tester, makeMatch());
-
-      await tester.tap(find.byIcon(Icons.home_rounded));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(ConfirmDialog), findsNothing);
-      expect(find.byType(MatchPage), findsNothing);
-      expect(find.text('home'), findsOneWidget);
-    });
-
-    testWidgets('edit setup while playing then cancels the dialog', (
-      tester,
-    ) async {
-      await _pumpStackedMatchPage(tester, _playingMatch());
-
-      await tester.tap(find.byIcon(Icons.tune_rounded));
-      await tester.pumpAndSettle();
-      expect(find.text('Back to setup?'), findsOneWidget);
-
-      await tester.tap(find.text('Cancel'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(ConfirmDialog), findsNothing);
-      expect(find.byType(MatchPage), findsOneWidget);
-    });
-
-    testWidgets('edit setup while playing then discards and pops', (
-      tester,
-    ) async {
-      await _pumpStackedMatchPage(tester, _playingMatch());
-
-      await tester.tap(find.byIcon(Icons.tune_rounded));
-      await tester.pumpAndSettle();
-      expect(find.text('Back to setup?'), findsOneWidget);
+      expect(find.text('Go to setup?'), findsOneWidget);
 
       await tester.tap(
         find.descendant(
@@ -529,17 +492,86 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(MatchPage), findsNothing);
-      expect(find.text('open match'), findsOneWidget);
-      expect(find.text('home'), findsNothing);
+      expect(find.byType(MatchSetupPage), findsOneWidget);
+      expect(find.text('Player-0'), findsOneWidget);
+      expect(find.text('Player-1'), findsOneWidget);
+      expect(repository.deletes, [match.id]);
     });
 
-    testWidgets('discard from created pops to the first route', (tester) async {
+    testWidgets('edit setup from finished opens setup without a dialog', (
+      tester,
+    ) async {
+      final repository = FakeMatchRepository();
+      final match = _finishedMatch();
+      await _pumpStackedMatchPage(tester, match, repository: repository);
+
+      await tester.tap(find.byIcon(Icons.tune_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ConfirmDialog), findsNothing);
+      expect(find.byType(MatchSetupPage), findsOneWidget);
+      expect(find.text('Player-0'), findsOneWidget);
+      expect(repository.deletes, isEmpty);
+    });
+
+    testWidgets('edit setup while playing then cancels the dialog', (
+      tester,
+    ) async {
+      await _pumpStackedMatchPage(tester, _playingMatch());
+
+      await tester.tap(find.byIcon(Icons.tune_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Go to setup?'), findsOneWidget);
+
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ConfirmDialog), findsNothing);
+      expect(find.byType(MatchPage), findsOneWidget);
+    });
+
+    testWidgets('edit setup while playing then discards and opens setup', (
+      tester,
+    ) async {
+      final repository = FakeMatchRepository();
+      final match = _playingMatch();
+      await _pumpStackedMatchPage(tester, match, repository: repository);
+
+      await tester.tap(find.byIcon(Icons.tune_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Go to setup?'), findsOneWidget);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ConfirmDialog),
+          matching: find.text('Discard'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MatchPage), findsNothing);
+      expect(find.byType(MatchSetupPage), findsOneWidget);
+      expect(find.text('Player-0'), findsOneWidget);
+      expect(repository.deletes, [match.id]);
+    });
+
+    testWidgets('discard from created confirms and pops to the first route', (
+      tester,
+    ) async {
       await _pumpStackedMatchPage(tester, makeMatch());
 
       await tester.tap(find.byIcon(Icons.delete_rounded));
       await tester.pumpAndSettle();
+      expect(find.text('Discard match?'), findsOneWidget);
 
-      expect(find.byType(ConfirmDialog), findsNothing);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ConfirmDialog),
+          matching: find.text('Discard'),
+        ),
+      );
+      await tester.pumpAndSettle();
+
       expect(find.byType(MatchPage), findsNothing);
       expect(find.text('home'), findsOneWidget);
     });
@@ -607,6 +639,17 @@ void main() {
       expect(repository.getOngoing().single.pausedAt, isNotNull);
     });
 
+    testWidgets('exit from created pops to the first route', (tester) async {
+      await _pumpStackedMatchPage(tester, makeMatch());
+
+      await tester.tap(find.byIcon(Icons.home_rounded));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ConfirmDialog), findsNothing);
+      expect(find.byType(MatchPage), findsNothing);
+      expect(find.text('home'), findsOneWidget);
+    });
+
     testWidgets('exit while playing does not confirm and pauses', (
       tester,
     ) async {
@@ -654,6 +697,15 @@ void main() {
       );
 
       await tester.tap(find.byIcon(Icons.delete_rounded));
+      await tester.pumpAndSettle();
+      expect(find.text('Discard match?'), findsOneWidget);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(ConfirmDialog),
+          matching: find.text('Discard'),
+        ),
+      );
       await tester.pumpAndSettle();
 
       expect(find.byType(MatchPage), findsNothing);

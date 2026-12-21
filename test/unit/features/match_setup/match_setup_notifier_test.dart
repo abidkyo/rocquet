@@ -4,6 +4,7 @@ import 'package:rocquet/domain/enums/break_format.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
 import 'package:rocquet/domain/enums/match_mode.dart';
 import 'package:rocquet/domain/models/match.dart';
+import 'package:rocquet/domain/models/match_side.dart';
 import 'package:rocquet/features/match_setup/match_setup_notifier.dart';
 
 import '../../helpers/factories.dart';
@@ -54,6 +55,62 @@ void main() {
       expect(notifier.players[0].length, 1);
       expect(notifier.players[1].length, 1);
       expect(notifier.players[2].length, 1);
+    });
+  });
+
+  group('initial state from match', () {
+    test('copies settings and players from the match', () {
+      final match = makeMatch(
+        config: makeConfig(
+          matchMode: MatchMode.doubles,
+          gameType: GameType.straightPool,
+          raceTo: 42,
+          inningsLimit: 30,
+        ),
+        sides: [
+          MatchSide(players: [makePlayer('p1'), makePlayer('p2')]),
+          MatchSide(players: [makePlayer('p3'), makePlayer('p4')]),
+        ],
+      );
+
+      final fromMatch = MatchSetupNotifier(match: match);
+      addTearDown(fromMatch.dispose);
+
+      expect(fromMatch.mode, MatchMode.doubles);
+      expect(fromMatch.gameType, GameType.straightPool);
+      expect(fromMatch.breakFormat, BreakFormat.alternateBreak);
+      expect(fromMatch.raceTo, 42);
+      expect(fromMatch.innings, 30);
+      expect(fromMatch.players.length, 2);
+      expect(fromMatch.players[0].map((p) => p?.id), ['p1', 'p2']);
+      expect(fromMatch.players[1].map((p) => p?.id), ['p3', 'p4']);
+      expect(fromMatch.validatePlayers(), isNull);
+    });
+
+    test('builds a new match with the prefilled setup', () {
+      final match = makeMatch(
+        config: makeConfig(
+          matchMode: MatchMode.doubles,
+          gameType: GameType.straightPool,
+          raceTo: 42,
+          inningsLimit: 30,
+        ),
+        sides: [
+          MatchSide(players: [makePlayer('p1'), makePlayer('p2')]),
+          MatchSide(players: [makePlayer('p3'), makePlayer('p4')]),
+        ],
+      );
+
+      final fromMatch = MatchSetupNotifier(match: match);
+      addTearDown(fromMatch.dispose);
+      final built = fromMatch.buildMatch();
+
+      expect(built.id, isNot(match.id));
+      expect(built.config, match.config);
+      expect(
+        built.sides.map((side) => side.players).toList(),
+        match.sides.map((side) => side.players).toList(),
+      );
     });
   });
 

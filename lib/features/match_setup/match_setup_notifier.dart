@@ -12,14 +12,22 @@ import 'package:uuid/uuid.dart';
 
 /// Holds the in-progress configuration for a match setup.
 class MatchSetupNotifier extends ChangeNotifier {
-  new();
+  new({Match? match})
+    : _mode = match?.config.matchMode ?? MatchMode.singles,
+      _gameType = match?.config.gameType ?? GameType.eightBall,
+      _breakFormat = match?.config.breakFormat ?? BreakFormat.winnerBreak,
+      _raceTo = match?.config.raceTo ?? MatchDefaults.raceTo,
+      _innings = match?.config.inningsLimit ?? MatchDefaults.inningsLimit,
+      _players = match == null
+          ? _emptyPlayers(MatchMode.singles)
+          : [for (final side in match.sides) List<Player?>.of(side.players)];
 
-  MatchMode _mode = MatchMode.singles;
-  GameType _gameType = GameType.eightBall;
-  BreakFormat _breakFormat = BreakFormat.winnerBreak;
-  int _raceTo = MatchDefaults.raceTo;
-  int _innings = MatchDefaults.inningsLimit;
-  List<List<Player?>> _players = _emptyPlayers(MatchMode.singles);
+  MatchMode _mode;
+  GameType _gameType;
+  BreakFormat _breakFormat;
+  int _raceTo;
+  int _innings;
+  List<List<Player?>> _players;
 
   MatchMode get mode => _mode;
   GameType get gameType => _gameType;
