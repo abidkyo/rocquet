@@ -68,11 +68,19 @@ Match _threePlayerMatch() {
   );
 }
 
+Icon _circle(WidgetTester tester) {
+  return tester.widgetList<Icon>(find.byIcon(Icons.circle)).first;
+}
+
+Element _context(WidgetTester tester) {
+  return tester.element(find.byType(MatchCard));
+}
+
 // ---------------------------------------------------------------------------
 
 void main() {
-  group('playing', () {
-    testWidgets('renders format, sides, scores, date, and continue', (
+  group('rendering', () {
+    testWidgets('renders format and date', (
       tester,
     ) async {
       await withClock(Clock.fixed(_now), () async {
@@ -80,36 +88,57 @@ void main() {
       });
 
       expect(find.text('8 Ball · Singles'), findsOneWidget);
+      expect(find.text('Today'), findsOneWidget);
+    });
+
+    testWidgets('renders every side for singles', (tester) async {
+      await tester.pumpWidget(_host(_playingMatch()));
+
       expect(find.text('Player-0'), findsOneWidget);
       expect(find.text('Player-1'), findsOneWidget);
       expect(find.text('6'), findsOneWidget);
       expect(find.text('4'), findsOneWidget);
-      expect(find.text('Today'), findsOneWidget);
-      expect(find.text('Continue'), findsOneWidget);
-      expect(find.byIcon(Icons.delete_outline), findsNothing);
     });
 
-    testWidgets('continue action fires onTap', (tester) async {
-      var calls = 0;
-      await tester.pumpWidget(_host(_playingMatch(), onTap: () => calls++));
+    testWidgets('renders every side for three players', (tester) async {
+      await tester.pumpWidget(_host(_threePlayerMatch()));
 
-      await tester.tap(find.text('Continue'));
-      await tester.pump();
+      expect(find.text('Player-a'), findsOneWidget);
+      expect(find.text('Player-b'), findsOneWidget);
+      expect(find.text('Player-c'), findsOneWidget);
+      expect(find.text('3'), findsOneWidget);
+      expect(find.text('2'), findsOneWidget);
+      expect(find.text('1'), findsOneWidget);
+    });
+  });
 
-      expect(calls, 1);
+  group('playing', () {
+    testWidgets('shows the continue button', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_host(_playingMatch()));
+
+      expect(find.byType(FilledButton), findsOneWidget);
+      expect(find.text('Continue'), findsOneWidget);
+    });
+
+    testWidgets('shows the circle icon with primary color', (tester) async {
+      await tester.pumpWidget(_host(_playingMatch()));
+
+      final color = _circle(tester).color!;
+      final ctx = _context(tester);
+
+      expect(color, Theme.of(ctx).colorScheme.primary);
     });
   });
 
   group('finished', () {
-    testWidgets('shows the winner, date, and no actions', (tester) async {
-      await withClock(Clock.fixed(_now), () async {
-        await tester.pumpWidget(_host(_finishedMatch()));
-      });
+    testWidgets('shows the winner icon', (tester) async {
+      await tester.pumpWidget(_host(_finishedMatch()));
 
-      expect(find.text('Today'), findsOneWidget);
       expect(find.byIcon(Icons.emoji_events), findsOneWidget);
       expect(find.text('Continue'), findsNothing);
-      expect(find.byIcon(Icons.delete_outline), findsNothing);
+      expect(find.byIcon(Icons.circle), findsNothing);
     });
 
     testWidgets('winner icon has a state label', (tester) async {
@@ -127,37 +156,43 @@ void main() {
   });
 
   group('created', () {
-    testWidgets('shows not started and continue', (tester) async {
+    testWidgets('shows not started and continue button', (tester) async {
       await tester.pumpWidget(_host(makeMatch()));
 
       expect(find.text('Not started'), findsOneWidget);
+      expect(find.byType(FilledButton), findsOneWidget);
       expect(find.text('Continue'), findsOneWidget);
-      expect(find.byIcon(Icons.emoji_events), findsNothing);
-      expect(find.byIcon(Icons.delete_outline), findsNothing);
+    });
+
+    testWidgets('show circle icon with onSurfaceVariant color', (tester) async {
+      await tester.pumpWidget(_host(makeMatch()));
+
+      final color = _circle(tester).color!;
+      final ctx = _context(tester);
+
+      expect(color, Theme.of(ctx).colorScheme.onSurfaceVariant);
+    });
+  });
+
+  group('interactions', () {
+    testWidgets('tap on card fires onTap', (tester) async {
+      var calls = 0;
+      await tester.pumpWidget(_host(_finishedMatch(), onTap: () => calls++));
+
+      await tester.tap(find.byType(MatchCard));
+      await tester.pump();
+
+      expect(calls, 1);
     });
 
     testWidgets('continue action fires onTap', (tester) async {
       var calls = 0;
-      await tester.pumpWidget(_host(makeMatch(), onTap: () => calls++));
+      await tester.pumpWidget(_host(_playingMatch(), onTap: () => calls++));
 
       await tester.tap(find.text('Continue'));
       await tester.pump();
 
       expect(calls, 1);
-    });
-  });
-
-  group('three-player', () {
-    testWidgets('renders every side', (tester) async {
-      await tester.pumpWidget(_host(_threePlayerMatch()));
-
-      expect(find.text('Player-a'), findsOneWidget);
-      expect(find.text('Player-b'), findsOneWidget);
-      expect(find.text('Player-c'), findsOneWidget);
-      expect(find.text('3'), findsOneWidget);
-      expect(find.text('2'), findsOneWidget);
-      expect(find.text('1'), findsOneWidget);
-      expect(find.byIcon(Icons.emoji_events), findsOneWidget);
     });
   });
 

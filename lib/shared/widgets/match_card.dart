@@ -78,6 +78,7 @@ class MatchCard extends StatelessWidget {
                       side: side,
                       isWinner: isFinished && match.winnerIndex == i,
                       isPlaying: isPlaying,
+                      isFinished: isFinished,
                     ),
                 ],
               ),
@@ -145,11 +146,13 @@ class _PlayerRow extends StatelessWidget {
     required this.side,
     required this.isWinner,
     required this.isPlaying,
+    required this.isFinished,
   });
 
   final MatchSide side;
   final bool isWinner;
   final bool isPlaying;
+  final bool isFinished;
 
   @override
   Widget build(BuildContext context) {
@@ -167,11 +170,13 @@ class _PlayerRow extends StatelessWidget {
                   color: context.colors.tertiary,
                   semanticLabel: 'Winner',
                 )
-              : isPlaying
+              : !isFinished
               ? Icon(
                   Icons.circle,
                   size: context.textScaleLerp(from: 10, to: 14),
-                  color: context.colors.primary,
+                  color: isPlaying
+                      ? context.colors.primary
+                      : context.colors.onSurfaceVariant,
                 )
               : null,
         ),
