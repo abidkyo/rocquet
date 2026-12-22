@@ -178,10 +178,52 @@ void main() {
       expect(find.byType(MatchSetupPage), findsOneWidget);
     });
 
-    testWidgets('continue opens the match page', (tester) async {
+    testWidgets('tap on match card opens the match page for playing match', (
+      tester,
+    ) async {
       _setSize(tester, const Size(1200, 1200));
       await tester.pumpWidget(
         _host(repository: FakeMatchRepository(matches: [_playingMatch()])),
+      );
+
+      final card = find.ancestor(
+        of: find.text('Continue'),
+        matching: find.byType(MatchCard),
+      );
+
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(MatchPage), findsOneWidget);
+    });
+
+    testWidgets('tap on match card opens the match page for finished match', (
+      tester,
+    ) async {
+      _setSize(tester, const Size(1200, 1200));
+      await tester.pumpWidget(
+        _host(repository: FakeMatchRepository(matches: _finishedMatches(1))),
+      );
+
+      final card = find.ancestor(
+        of: find.byIcon(Icons.emoji_events),
+        matching: find.byType(MatchCard),
+      );
+
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(MatchPage), findsOneWidget);
+    });
+
+    testWidgets('continue opens the match page', (tester) async {
+      _setSize(tester, const Size(1200, 1200));
+      await tester.pumpWidget(
+        _host(repository: FakeMatchRepository(matches: [makeMatch()])),
       );
 
       await tester.ensureVisible(find.text('Continue').first);
@@ -201,6 +243,30 @@ void main() {
 
       expect(find.byType(MatchHistoryPage), findsOneWidget);
       expect(find.text('Match History'), findsOneWidget);
+    });
+
+    testWidgets('tap on history match card opens the match page', (
+      tester,
+    ) async {
+      _setSize(tester, const Size(1200, 1600));
+      await tester.pumpWidget(
+        _host(repository: FakeMatchRepository(matches: _finishedMatches(1))),
+      );
+
+      await tester.tap(find.text('See all'));
+      await tester.pumpAndSettle();
+      expect(find.byType(MatchHistoryPage), findsOneWidget);
+
+      final card = find.descendant(
+        of: find.byType(MatchHistoryPage),
+        matching: find.byType(MatchCard),
+      );
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(find.byType(MatchPage), findsOneWidget);
     });
 
     testWidgets('players tab shows a placeholder', (tester) async {

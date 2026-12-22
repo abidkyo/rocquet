@@ -15,8 +15,8 @@ fixed heights.
 - “Recent Matches” shows the latest 10 finished matches; “See all” opens Match
   History.
 - Both lists refresh when a match is saved, finished, or discarded.
-- Cards show the match date; created matches show “Not started”. Ongoing
-  cards have a Continue action.
+- Cards open the match page. They show the match date; created matches show
+  “Not started”. Ongoing cards have a Continue action.
 - Players is a placeholder tab until its feature lands.
 - A fresh install shows empty states; there is no sample data.
 - If storage fails to load, one snackbar says changes will not be saved.
@@ -24,7 +24,7 @@ fixed heights.
 ## Match History
 
 - Lists finished matches, newest first.
-- Cards are display-only; there is no detail page yet.
+- Tapping a card opens the match page.
 - An empty history shows one empty state.
 
 ## Settings

@@ -141,7 +141,9 @@ class _HomeShellState extends State<_HomeShell> {
                         title: 'Players',
                         message: 'Player management is coming soon.',
                       ),
-                      .matches => const MatchHistoryPage(),
+                      .matches => MatchHistoryPage(
+                        onOpenMatch: (match) => _openMatch(context, match),
+                      ),
                       .settings => const SettingsPage(),
                     },
                   ),

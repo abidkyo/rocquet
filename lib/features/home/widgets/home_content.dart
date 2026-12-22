@@ -60,7 +60,7 @@ class HomeContent extends StatelessWidget {
                         title: 'No finished matches yet',
                         message: 'Finish a match and it will show up here.',
                       )
-                    : MatchGrid(matches: recent),
+                    : MatchGrid(matches: recent, onTap: onOpenMatch),
               ),
             ],
           ),

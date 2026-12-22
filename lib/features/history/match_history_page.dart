@@ -2,13 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
 import 'package:rocquet/core/context_extension.dart';
+import 'package:rocquet/domain/models/match.dart';
 import 'package:rocquet/features/match/match_list_notifier.dart';
 import 'package:rocquet/shared/widgets/empty_state.dart';
 import 'package:rocquet/shared/widgets/match_grid.dart';
 
 /// Lists finished matches for the Matches tab.
 class MatchHistoryPage extends StatelessWidget {
-  const new({super.key});
+  const new({
+    required this.onOpenMatch,
+    super.key,
+  });
+
+  final ValueChanged<Match> onOpenMatch;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +47,7 @@ class MatchHistoryPage extends StatelessWidget {
                   message: 'Finish a match and it will show up here.',
                 )
               else
-                MatchGrid(matches: matches),
+                MatchGrid(matches: matches, onTap: onOpenMatch),
               const SizedBox.shrink(),
             ],
           ),

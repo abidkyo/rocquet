@@ -34,7 +34,7 @@ Match _finishedMatch(int index) {
   );
 }
 
-Widget _host(MatchRepository repository) {
+Widget _host(MatchRepository repository, {ValueChanged<Match>? onTap}) {
   return MultiProvider(
     providers: [
       Provider<MatchRepository>.value(value: repository),
@@ -42,8 +42,12 @@ Widget _host(MatchRepository repository) {
         create: (ctx) => MatchListNotifier(ctx.read<MatchRepository>()),
       ),
     ],
-    child: const MaterialApp(
-      home: Scaffold(body: MatchHistoryPage()),
+    child: MaterialApp(
+      home: Scaffold(
+        body: MatchHistoryPage(
+          onOpenMatch: onTap ?? (_) {},
+        ),
+      ),
     ),
   );
 }
@@ -65,13 +69,21 @@ void main() {
     expect(find.text('No finished matches'), findsNothing);
   });
 
-  testWidgets('cards are display-only', (tester) async {
+  testWidgets('tapping a card fires on tap', (tester) async {
+    final calls = <Match>[];
+    final match = _finishedMatch(0);
+
     await tester.pumpWidget(
-      _host(FakeMatchRepository(matches: [_finishedMatch(0)])),
+      _host(
+        FakeMatchRepository(matches: [match]),
+        onTap: calls.add,
+      ),
     );
 
-    final card = tester.widget<MatchCard>(find.byType(MatchCard));
-    expect(card.onTap, isNull);
+    await tester.tap(find.byType(MatchCard));
+    await tester.pump();
+
+    expect(calls, [match]);
   });
 
   testWidgets('updates when matches change', (tester) async {

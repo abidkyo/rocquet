@@ -6,7 +6,7 @@ import 'package:rocquet/domain/models/match_side.dart';
 
 /// A compact summary of a [Match].
 ///
-/// [onTap] is optional so the card can be display-only in history.
+/// [onTap] is optional so the card can be display-only, such as a preview.
 class MatchCard extends StatelessWidget {
   const new({
     required this.match,
