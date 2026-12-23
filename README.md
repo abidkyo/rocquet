@@ -7,7 +7,7 @@ scoring, undo/redo, a match timer, and match history. It runs on the web and
 builds for Android, iOS, Linux, macOS, and Windows. It works offline after the
 first load.
 
-**Version 0.2.1** · [Changelog](CHANGELOG.md)
+**Version 0.3.0** · [Changelog](CHANGELOG.md)
 
 ## Features
 
