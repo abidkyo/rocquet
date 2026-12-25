@@ -1,7 +1,7 @@
 name: rocquet
 description: "A billiard scoring app for 8-ball, 9-ball, 10-ball, and straight pool."
 publish_to: "none"
-version: 0.3.0+1
+version: 0.3.1+1
 
 environment:
   sdk: ^3.13.7

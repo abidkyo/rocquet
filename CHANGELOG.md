@@ -1,19 +1,28 @@
 # Changelog
 
+## 0.3.1 — 2026-12-25
+
+UI improvements:
+- Home Page: show 'start' label on created matches.
+- Match Page:
+  - Improve text sizes.
+  - Disable text scaling.
+  - Center straight pool buttons.
+
 ## 0.3.0 — 2026-12-23
 
 New features:
-- edit setup with current match data
-- continue created match from home page
-- open match page for finished match
+- Edit setup with current match data.
+- Continue created match from home page.
+- Open match page for finished match.
 
 Fix:
-- player database failure block player picker
+- Player database failure block player picker.
 
 UI improvements:
-- smaller button size
-- padding on player names
-- change green color
+- Smaller button size.
+- Padding on player names.
+- Change green color.
 
 ## 0.2.1 — 2026-12-19
 
