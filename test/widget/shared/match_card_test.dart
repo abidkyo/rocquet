@@ -156,12 +156,12 @@ void main() {
   });
 
   group('created', () {
-    testWidgets('shows not started and continue button', (tester) async {
+    testWidgets('shows not started and start button', (tester) async {
       await tester.pumpWidget(_host(makeMatch()));
 
       expect(find.text('Not started'), findsOneWidget);
       expect(find.byType(FilledButton), findsOneWidget);
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Start'), findsOneWidget);
     });
 
     testWidgets('show circle icon with onSurfaceVariant color', (tester) async {

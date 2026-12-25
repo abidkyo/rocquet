@@ -223,11 +223,11 @@ void main() {
     testWidgets('continue opens the match page', (tester) async {
       _setSize(tester, const Size(1200, 1200));
       await tester.pumpWidget(
-        _host(repository: FakeMatchRepository(matches: [makeMatch()])),
+        _host(repository: FakeMatchRepository(matches: [_createdMatch()])),
       );
 
-      await tester.ensureVisible(find.text('Continue').first);
-      await tester.tap(find.text('Continue').first);
+      await tester.ensureVisible(find.text('Start').first);
+      await tester.tap(find.text('Start').first);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
 
@@ -342,7 +342,7 @@ void main() {
       expect(find.text('Continue Matches'), findsOneWidget);
       expect(find.text('1 active'), findsOneWidget);
       expect(find.text('Not started'), findsOneWidget);
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Start'), findsOneWidget);
     });
   });
 

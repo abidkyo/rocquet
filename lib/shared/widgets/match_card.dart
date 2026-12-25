@@ -89,7 +89,7 @@ class MatchCard extends StatelessWidget {
                     Icons.play_arrow,
                     size: context.textScaleLerp(from: 18, to: 26),
                   ),
-                  label: const Text('Continue'),
+                  label: Text(isPlaying ? 'Continue' : 'Start'),
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.all(16),
                   ),
