@@ -43,13 +43,10 @@ class IconLabelButton extends StatelessWidget {
             Icon(icon, size: 28),
             if (!isCompact)
               Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    style: context.textTheme.labelMedium,
-                  ),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: context.textTheme.labelMedium,
                 ),
               ),
           ],

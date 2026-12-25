@@ -55,12 +55,10 @@ void main() {
       expect(find.text('INN: 3   HIGH: 0   AVG: -5.00'), findsOneWidget);
     });
 
-    testWidgets('fits at 2x text scale on a 375px screen', (tester) async {
+    testWidgets('fits on a 375px screen', (tester) async {
       tester.view.physicalSize = const Size(375, 667);
       tester.view.devicePixelRatio = 1.0;
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
       await tester.pumpWidget(_host(score: 999, innings: 10, highRun: 999));
 

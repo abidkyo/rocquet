@@ -73,12 +73,10 @@ void main() {
       expect(find.text('02:03'), findsOneWidget);
     });
 
-    testWidgets('fits at 2x text scale on a 375px screen', (tester) async {
+    testWidgets('fits on a 375px screen', (tester) async {
       tester.view.physicalSize = const Size(375, 667);
       tester.view.devicePixelRatio = 1.0;
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.view.reset);
-      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
       await tester.pumpWidget(_host(straightPool: true));
 

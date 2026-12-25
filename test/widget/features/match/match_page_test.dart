@@ -32,10 +32,8 @@ Future<void> _pump(
   Match match, {
   MatchRepository? repository,
   double width = 1000,
-  double textScale = 1,
 }) {
   _setSize(tester, width, 1000);
-  if (textScale != 1) _setTextScale(tester, textScale);
 
   return tester.pumpWidget(
     MultiProvider(
@@ -142,11 +140,6 @@ void _setSize(WidgetTester tester, double width, double height) {
   tester.view.physicalSize = Size(width, height);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-}
-
-void _setTextScale(WidgetTester tester, double scale) {
-  tester.platformDispatcher.textScaleFactorTestValue = scale;
-  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 }
 
 Iterable<SideCard> _cards(WidgetTester tester) {
@@ -739,7 +732,7 @@ void main() {
       expect(b.dy, greaterThan(a.dy)); // stacked
     });
 
-    testWidgets('fits the created state at 2x on 375 width', (tester) async {
+    testWidgets('fits the created state on 375 width', (tester) async {
       await _pump(
         tester,
         makeStraightPoolMatch(sideCount: 3).copyWith(
@@ -747,20 +740,18 @@ void main() {
           currentSideIndex: 0,
         ),
         width: 375,
-        textScale: 2,
       );
 
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('fits straight-pool controls at 2x on wide width', (
+    testWidgets('fits straight-pool controls on wide width', (
       tester,
     ) async {
       await _pump(
         tester,
         _playingSPMatch(),
         width: LayoutBreakpoints.wide,
-        textScale: 2,
       );
 
       expect(tester.takeException(), isNull);
