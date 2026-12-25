@@ -120,7 +120,7 @@ class _MatchView extends StatelessWidget {
 
     final width = MediaQuery.sizeOf(context).width;
     final isCompact = width < LayoutBreakpoints.compact;
-    final isWide = width >= LayoutBreakpoints.wide;
+    final isWide = width >= LayoutBreakpoints.wide + 64;
     final padding = isCompact ? 16.0 : 24.0;
 
     final isStraightPool = match.config.gameType == GameType.straightPool;
@@ -171,25 +171,27 @@ class _MatchView extends StatelessWidget {
             bottomNavigationBar: _ControlsBar(
               isCompact: isCompact,
               children: [
-                UndoRedoButtons(
-                  canUndo: notifier.canUndo,
-                  canRedo: notifier.canRedo,
-                  onUndo: notifier.undo,
-                  onRedo: notifier.redo,
+                Expanded(
+                  child: UndoRedoButtons(
+                    canUndo: notifier.canUndo,
+                    canRedo: notifier.canRedo,
+                    onUndo: notifier.undo,
+                    onRedo: notifier.redo,
+                  ),
                 ),
                 if (isStraightPool && isPlaying && isWide)
-                  Flexible(
-                    child: SPButtons(
-                      ballsRemaining: match.ballsRemaining,
-                      onEndInning: scoring.endInning,
-                      onOpenScoring: () => scoring.openScoringDialog(context),
-                      onNewRack: () => scoring.newRack(context, remaining: 1),
-                    ),
+                  SPButtons(
+                    ballsRemaining: match.ballsRemaining,
+                    onEndInning: scoring.endInning,
+                    onOpenScoring: () => scoring.openScoringDialog(context),
+                    onNewRack: () => scoring.newRack(context, remaining: 1),
                   ),
-                NavigationButtons(
-                  onDiscard: () => _discardMatch(context),
-                  onEdit: () => _editSetup(context),
-                  onExit: () => _exitToHome(context),
+                Expanded(
+                  child: NavigationButtons(
+                    onDiscard: () => _discardMatch(context),
+                    onEdit: () => _editSetup(context),
+                    onExit: () => _exitToHome(context),
+                  ),
                 ),
               ],
             ),
@@ -302,7 +304,6 @@ class _ControlsBar extends StatelessWidget {
           vertical: isCompact ? 8 : 12,
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: children,
         ),
       ),

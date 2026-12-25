@@ -410,7 +410,7 @@ void main() {
       await _pump(
         tester,
         _playingSPMatch(),
-        width: LayoutBreakpoints.wide,
+        width: LayoutBreakpoints.wide + 64,
       );
 
       expect(find.byType(SPButtons), findsOneWidget);

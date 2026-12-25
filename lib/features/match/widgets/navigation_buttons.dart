@@ -18,6 +18,7 @@ class NavigationButtons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
         IconLabelButton(
           icon: Icons.delete_rounded,
