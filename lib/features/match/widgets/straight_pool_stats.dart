@@ -23,23 +23,17 @@ class StraightPoolStats extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final fontSize = (size.shortestSide / 35).clamp(16.0, 24.0);
-
-    final style = context.textTheme.bodyLarge?.copyWith(
-      fontSize: fontSize,
-      color: context.colors.onSurfaceVariant,
-    );
-
-    return Wrap(
-      alignment: WrapAlignment.center,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: fontSize,
-      children: [
-        Text('INN: $innings', style: style),
-        Text('HIGH: $highRun', style: style),
-        Text('AVG: $_average', style: style),
-      ],
+    return Center(
+      child: FittedBox(
+        child: Text(
+          'INN: $innings   HIGH: $highRun   AVG: $_average',
+          style: TextStyle(
+            fontSize: 56,
+            color: context.colors.onSurfaceVariant,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+      ),
     );
   }
 }

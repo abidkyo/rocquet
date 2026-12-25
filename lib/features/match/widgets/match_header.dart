@@ -1,6 +1,6 @@
+import 'package:flutter_auto_size_text/flutter_auto_size_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rocquet/core/constants/layout_breakpoints.dart';
-import 'package:rocquet/core/context_extension.dart';
 import 'package:rocquet/domain/enums/game_type.dart';
 import 'package:rocquet/domain/models/match_config.dart';
 import 'package:rocquet/features/match/widgets/match_timer.dart';
@@ -29,10 +29,10 @@ class MatchHeader extends StatelessWidget {
       spacing: 8,
       children: [
         Expanded(
-          child: Text(
+          child: AutoSizeText(
             config.gameType.displayName + _target,
-            style: context.textTheme.titleLarge?.copyWith(
-              fontSize: isCompact ? 22 : 26,
+            style: TextStyle(
+              fontSize: isCompact ? 24 : 48,
               fontWeight: FontWeight.w700,
             ),
             maxLines: 2,

@@ -152,8 +152,11 @@ class _MatchView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: isCompact ? 8 : 12,
                 children: [
-                  MatchHeader(config: match.config),
+                  Flexible(
+                    child: MatchHeader(config: match.config),
+                  ),
                   Expanded(
+                    flex: 12,
                     child: _MatchBody(
                       match: match,
                       isCompact: isCompact,
@@ -223,11 +226,16 @@ class _MatchBody extends StatelessWidget {
             isLoser: isFinished && match.winnerIndex != i,
             isBreaker: isPlaying && match.currentSideIndex == i,
             children: [
-              PlayerNameDisplay(
-                side: side,
-                isWinner: isFinished && match.winnerIndex == i,
-              ),
               Expanded(
+                flex: 4,
+                child: PlayerNameDisplay(
+                  side: side,
+                  isWinner: isFinished && match.winnerIndex == i,
+                ),
+              ),
+              if (!isCompact) const Divider(indent: 8, endIndent: 8),
+              Expanded(
+                flex: 5,
                 child: isCreated
                     ? Center(
                         child: Text(
@@ -247,12 +255,16 @@ class _MatchBody extends StatelessWidget {
                         ),
                       ),
               ),
-              if (isStraightPool && !isCreated)
-                StraightPoolStats(
-                  innings: side.innings.clamp(0, match.effectiveInningsLimit),
-                  highRun: side.highRun,
-                  score: side.score,
+              if (isStraightPool && !isCreated) ...[
+                if (!isCompact) const Divider(indent: 8, endIndent: 8),
+                Flexible(
+                  child: StraightPoolStats(
+                    innings: side.innings.clamp(0, match.effectiveInningsLimit),
+                    highRun: side.highRun,
+                    score: side.score,
+                  ),
                 ),
+              ],
             ],
           ),
         ),

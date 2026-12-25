@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 /// transitively.
 extension AppTextTheme on TextTheme {
   /// Base size for the match score. The score is fitted to its card.
-  static const double scoreMaxFontSize = 384;
+  static const double scoreMaxFontSize = 368;
 
   /// Family registered in `pubspec.yaml`.
   static const String fontFamily = 'Inter';

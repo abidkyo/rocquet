@@ -20,39 +20,39 @@ void main() {
   group('StraightPoolStats', () {
     testWidgets('renders innings', (tester) async {
       await tester.pumpWidget(_host(innings: 5));
-      expect(find.text('INN: 5'), findsOneWidget);
+      expect(find.text('INN: 5   HIGH: 0   AVG: 0.00'), findsOneWidget);
     });
 
     testWidgets('renders high run', (tester) async {
       await tester.pumpWidget(_host(highRun: 8));
-      expect(find.text('HIGH: 8'), findsOneWidget);
+      expect(find.text('INN: 0   HIGH: 8   AVG: 0.00'), findsOneWidget);
     });
 
     testWidgets('renders average', (tester) async {
       await tester.pumpWidget(_host(score: 10, innings: 5));
-      expect(find.text('AVG: 2.00'), findsOneWidget);
+      expect(find.text('INN: 5   HIGH: 0   AVG: 2.00'), findsOneWidget);
     });
 
     testWidgets('renders zero average when innings is zero', (tester) async {
       await tester.pumpWidget(_host());
-      expect(find.text('AVG: 0.00'), findsOneWidget);
+      expect(find.text('INN: 0   HIGH: 0   AVG: 0.00'), findsOneWidget);
     });
 
     testWidgets('rounds average to two decimals', (tester) async {
       await tester.pumpWidget(_host(score: 3, innings: 2));
-      expect(find.text('AVG: 1.50'), findsOneWidget);
+      expect(find.text('INN: 2   HIGH: 0   AVG: 1.50'), findsOneWidget);
     });
 
     testWidgets('rounds repeating decimals to two decimals', (tester) async {
       await tester.pumpWidget(_host(score: 10, innings: 3));
-      expect(find.text('AVG: 3.33'), findsOneWidget);
+      expect(find.text('INN: 3   HIGH: 0   AVG: 3.33'), findsOneWidget);
     });
 
     testWidgets('renders a negative average for a negative score', (
       tester,
     ) async {
       await tester.pumpWidget(_host(score: -15, innings: 3));
-      expect(find.text('AVG: -5.00'), findsOneWidget);
+      expect(find.text('INN: 3   HIGH: 0   AVG: -5.00'), findsOneWidget);
     });
 
     testWidgets('fits at 2x text scale on a 375px screen', (tester) async {
@@ -65,9 +65,7 @@ void main() {
       await tester.pumpWidget(_host(score: 999, innings: 10, highRun: 999));
 
       expect(tester.takeException(), isNull);
-      expect(find.text('INN: 10'), findsOneWidget);
-      expect(find.text('HIGH: 999'), findsOneWidget);
-      expect(find.text('AVG: 99.90'), findsOneWidget);
+      expect(find.text('INN: 10   HIGH: 999   AVG: 99.90'), findsOneWidget);
     });
   });
 }
